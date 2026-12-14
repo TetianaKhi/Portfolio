@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT: the text shown in the browser tab and in Google results -->
+  <title>Fixing inaccessible resources at the source | Tetiana Khinevych</title>
+  <meta name="description" content="While remediating about 2,000 staff-made resources, I saw the problem would return, so I proposed and built a course that teaches staff accessible design.">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="../js/display.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+
+<!--
+  HOW THIS PAGE WORKS
+  - Only change text between "EDIT BELOW" and "STOP EDITING" comments.
+  - Anything inside <div class="detail"> is hidden when a visitor picks "Quick read".
+    The "In short" line of each section always shows, so write those first.
+  - To swap a grey box for a real image, replace the whole
+      <div class="placeholder" ...> ... </div>
+    with
+      <img src="../assets/images/your-folder/your-image.jpg" alt="Describe what the image shows">
+  - Tell the story of your thinking, not just the finished product: what you were asked for,
+    what you found, the constraints, why you chose this approach, and how you know it worked.
+    If something was not measured, say so. Never fill a gap with a guess.
+  - If a client can't be named, describe them instead ("a Queensland health service")
+    and blur or recreate any screens that show names or logos.
+-->
+
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER (the same on every page) -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-name" href="../index.html">Tetiana Khinevych</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ TITLE AND SNAPSHOT ============ -->
+    <header class="cs-hero container">
+      <!-- EDIT BELOW -->
+      <h1>Fixing inaccessible resources at the source</h1>
+      <p class="cs-hero__summary">While remediating about 2,000 staff-made resources, I saw the problem would return, so I proposed and built a course that teaches staff accessible design.</p>
+
+      <dl class="snapshot">
+        <div><dt>Sector</dt><dd>School education (Brisbane Catholic Education)</dd></div>
+        <div><dt>Audience</dt><dd>Any BCE staff member who creates digital or print materials. 52 learners by the end of the first term</dd></div>
+        <div><dt>My role</dt><dd>Sole designer and developer. I also proposed the course</dd></div>
+        <div><dt>Timeline</dt><dd>2026</dd></div>
+        <div><dt>Tools</dt><dd>Articulate Rise, iLearn</dd></div>
+      </dl>
+
+      <figure class="media">
+        <img src="../assets/images/case-study-1/hero.png" width="2100" height="900" alt="Banner for the Accessibility Essentials course, a self-paced course on iLearn for anyone creating educational resources, learning materials or communications to schools. A laptop shows the course home screen. Underneath is the question: Are your learning materials working for everyone?">
+      </figure>
+      <!-- STOP EDITING -->
+
+      <!-- Quick read / Full story switch. Change the minutes to suit your page. -->
+      <div class="read-toggle js-only" role="group" aria-label="Choose how much detail to show" data-read-toggle>
+        <button type="button" data-mode="quick" aria-pressed="false">Quick read <small>2 min</small></button>
+        <button type="button" data-mode="full" aria-pressed="true">Full story <small>8 min</small></button>
+      </div>
+      <p class="visually-hidden" role="status" data-read-status></p>
+    </header>
+
+    <div class="container cs-layout">
+
+      <!-- ============ JOURNEY MAP ============
+           Each link points to a section below by its id.
+           If you remove a section, remove its line here too. -->
+      <nav class="journey" aria-label="Case study journey" data-journey>
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#audience">Audience</a></li>
+          <li><a href="#role">My role</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#decisions">Decisions</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+        </ol>
+      </nav>
+
+      <div class="cs-content">
+
+        <!-- ============ 1. PROBLEM ============ -->
+        <section class="cs-section" id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> Educators at Brisbane Catholic Education (BCE) were creating documents, PDFs and presentations that were not accessible, because they are not designers and had not been taught how. Fixing the resources afterwards did not fix the cause.</p>
+
+          <div class="detail">
+            <p>Brisbane Catholic Education has 146 schools. Staff create presentations, worksheets, handouts and digital resources every day, and the law requires those materials to be accessible. I was one of two designers on a project to redesign about 2,000 resources created by educators, so that they met the BCE style guide and were accessible.</p>
+            <h3>What I was asked for</h3>
+            <p>Nobody asked for a course. The brief was to redesign the existing resources.</p>
+            <h3>What I found</h3>
+            <p>The redesign treated the symptom. Educators would keep creating new resources after the project ended, and they had no training in accessibility or design. Unless staff learned how to make resources accessible themselves, the same clean-up would be needed again.</p>
+            <p>My evidence came from the redesign work itself, not from a formal study. Most of the problems I saw related to cognitive load: the way a resource was designed made it harder to learn from.</p>
+          </div>
+          <!-- STOP EDITING -->
+        </section>
+
+        <!-- ============ 2. AUDIENCE ============ -->
+        <section class="cs-section" id="audience" aria-labelledby="audience-title">
+          <h2 id="audience-title">Audience</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> The course is for anyone at BCE who creates digital or print materials. They are experts in their subjects, not designers.</p>
+
+          <div class="detail">
+            <p>I learned about these learners from their own work, by redesigning the resources they had made, and from stakeholder workshops.</p>
+            <p>By the end of the first term, 52 people in 14 roles had taken the course. Half were Senior Education Advisors and nine were Senior Advisors. The rest ranged from cluster managers and project leads to administrative staff and a senior leader.</p>
+            <p>The course had to model what it teaches, so I held it to the same checks it asks of learners:</p>
+            <ul>
+              <li>Used every screen with the keyboard only</li>
+              <li>Listened to it with the NVDA screen reader</li>
+              <li>Tested my example graphics with the greyscale and colour blindness tools the course recommends</li>
+              <li>Kept to the approved BCE colour palette</li>
+              <li>Used the accessibility features built into Articulate Rise</li>
+            </ul>
+            <p>Advisers from student diversity and wellbeing and from ICT engagement then reviewed it.</p>
+          </div>
+          <!-- STOP EDITING -->
+        </section>
+
+        <!-- ============ 3. MY ROLE ============ -->
+        <section class="cs-section" id="role" aria-labelledby="role-title">
+          <h2 id="role-title">My role</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> I identified the gap, proposed the course and was its sole designer and developer, from the briefing paper to improvements after launch.</p>
+
+          <div class="detail">
+            <p>I designed and built the course on my own. Advisers from the student diversity and wellbeing department and from ICT engagement reviewed it, and departments and leaders supported it after my pitch.</p>
+            <ul>
+              <li>Identified the capability gap while redesigning existing resources</li>
+              <li>Ran stakeholder workshops to define the need and the learning objectives</li>
+              <li>Translated the Disability Discrimination Act 1992, the Disability Standards for Education 2005 and WCAG 2.1 AA into plain, practical guidance</li>
+              <li>Designed and built 12 scenario-based modules with multiple-choice questions</li>
+              <li>Wrote a briefing paper for the leadership team and pitched the course to departments and leaders to win their support</li>
+            </ul>
+          </div>
+          <!-- STOP EDITING -->
+        </section>
+
+        <!-- ============ 4. PROCESS ============ -->
+        <section class="cs-section" id="process" aria-labelledby="process-title">
+          <h2 id="process-title">Process</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> The course was not in any project's scope, so the first step was persuading people it was needed. Then I ran stakeholder workshops, built the course in Articulate Rise, had advisers review it, trialled it and released it on iLearn.</p>
+
+          <div class="detail">
+            <h3>Constraints I worked within</h3>
+            <ul>
+              <li>Not part of any project's scope, so I had to win support before building it</li>
+              <li>I was the only designer and developer</li>
+              <li>Limited time</li>
+            </ul>
+
+            <h3>From idea to final deliverable</h3>
+            <!-- One <li> per stage. Add or remove stages freely. The last one gets the gold dot. -->
+            <ol class="process">
+              <li>
+                <h3>Idea</h3>
+                <p>The idea came from the redesign project. I could see that fixing about 2,000 resources would not stop new inaccessible ones being made, so I suggested building the capability of staff to create accessible resources themselves.</p>
+              </li>
+              <li>
+                <h3>Pitch</h3>
+                <p>I wrote a briefing paper for the leadership team and pitched the course to departments and leaders. There was no project behind it, so it depended on explaining its purpose clearly. The course went ahead with their support, and the leadership team noted its release.</p>
+                <p>The paper set out three learning outcomes. Participants will be able to:</p>
+                <ul>
+                  <li>apply visual accessibility principles for digital and print design</li>
+                  <li>structure content to manage cognitive load for learners</li>
+                  <li>use accessibility tools.</li>
+                </ul>
+                <p>It described the course as optional, self-paced, practical and open to every role.</p>
+              </li>
+              <li>
+                <h3>Build, review and trial</h3>
+                <p>I built the course in Articulate Rise. Advisers from the student diversity and wellbeing department and from ICT engagement reviewed it, and it was trialled before release. The student diversity and wellbeing reviewers pointed me to BCE's existing resources on Universal Design for Learning and design, and I added links to them on the course's tools page. They also suggested guidance on arranging an Auslan interpreter for in-person professional learning, so that people who organise sessions plan for diverse audiences.</p>
+                <figure class="media">
+                  <img src="../assets/images/case-study-1/course-outline.png" width="767" height="772" alt="The course outline, a list of 13 sections: Acknowledgement of Country, Quick self-assessment, What you will learn, Why does this matter?, three lessons on visual accessibility, Cognitive accessibility, Physical accessibility, Print, Tools, Bringing it all together and a Reference list. Each has a tick.">
+                  <figcaption>The course outline. Each lesson is short, so staff can stop and come back.</figcaption>
+                </figure>
+              </li>
+              <li>
+                <h3>Final deliverable</h3>
+                <p>A self-paced course of about 40 minutes, built in Articulate Rise and published on iLearn. It has 12 short lessons, six scenario-based knowledge checks, a self-assessment at the start and a reflection at the end. It is optional and on demand, and staff can finish it in one sitting or in sections.</p>
+                <figure class="media">
+                  <img src="../assets/images/case-study-1/course-home.png" width="1162" height="957" alt="Home screen of the BCE Accessibility Essentials course. A navy banner holds the title and a Resume course button. Below it are the aim of the course, the time needed (about 40 minutes) and who the course is for.">
+                  <figcaption>The course home screen: what the course is for, how long it takes and who should take it.</figcaption>
+                </figure>
+              </li>
+            </ol>
+
+            <!-- ===== INTERACTION: annotated screenshot =====
+                 Numbered markers on your final screen, each explained in the list below.
+                 - Move a marker by changing its left and top (% across and % down the image).
+                 - Marker 1 goes with note-1, marker 2 with note-2, and so on.
+                 - To add another: copy a <button> line and a <li> line, and use the next number (note-7) in both.
+                 This one shows a slide from the course that was made inaccessible on purpose.
+                 Delete this whole <figure> if a case study doesn't need it. -->
+            <h3>An activity from the course: spot the barriers</h3>
+            <p>Early in the course, learners see this slide and select each marker to find out what is wrong with it. I made the slide inaccessible on purpose. You can try it here.</p>
+            <figure class="media annotated" data-annotated>
+              <div class="annotated__image">
+                <img src="../assets/images/case-study-1/inaccessible-slide-example.png" width="1280" height="794" alt="A slide about fractions with six accessibility problems: a small heading in red capitals, a dense block of tiny text with some phrases in pale colours, an underlined italic sentence, green decorative strokes and a wavy brown border.">
+                <button type="button" class="annotated__marker" style="left: 79%; top: 43%;" aria-describedby="note-1">1</button>
+                <button type="button" class="annotated__marker" style="left: 36%; top: 19%;" aria-describedby="note-2">2</button>
+                <button type="button" class="annotated__marker" style="left: 74%; top: 15%;" aria-describedby="note-3">3</button>
+                <button type="button" class="annotated__marker" style="left: 60%; top: 60%;" aria-describedby="note-4">4</button>
+                <button type="button" class="annotated__marker" style="left: 6%; top: 35%;" aria-describedby="note-5">5</button>
+                <button type="button" class="annotated__marker" style="left: 40%; top: 48%;" aria-describedby="note-6">6</button>
+              </div>
+              <ol class="annotated__notes">
+                <li id="note-1"><strong>Colour alone.</strong> Important information is marked only with colour, so a learner who is colour blind misses it.</li>
+                <li id="note-2"><strong>All capitals.</strong> The heading is in capitals, which a screen reader may not read clearly.</li>
+                <li id="note-3"><strong>Decoration.</strong> Decorative shapes pull attention away from the content, which is harder for a learner with ADHD.</li>
+                <li id="note-4"><strong>Italics and underlining.</strong> They are used for emphasis, but they are hard to read for a learner with dyslexia.</li>
+                <li id="note-5"><strong>Tiny text.</strong> The font is 8pt, which is tiring to read even with glasses.</li>
+                <li id="note-6"><strong>No structure.</strong> It is a wall of text with no headings to guide the reader.</li>
+              </ol>
+              <figcaption>Select a number to highlight its note. The slide comes from the lesson “Why does this matter?”.</figcaption>
+            </figure>
+          </div>
+          <!-- STOP EDITING -->
+
+          <!-- ===== INTERACTION: "What would you do?" =====
+               Shows in both Quick read and Full story.
+               Delete this whole <section> if a case study doesn't need it. -->
+          <section class="checkpoint" aria-labelledby="checkpoint-title" data-checkpoint>
+            <h3 id="checkpoint-title">What would you do?</h3>
+            <!-- EDIT BELOW -->
+            <p>You are one of two designers redesigning about 2,000 resources so they are accessible. While you work, you can see that educators are still creating new resources with the same problems. Training staff is not part of your project.</p>
+
+            <form>
+              <fieldset>
+                <legend>What would you do?</legend>
+                <label class="choice">
+                  <input type="radio" name="checkpoint" value="a">
+                  <span>Finish the redesign and stay within the project's scope.</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="checkpoint" value="b">
+                  <span>Write a guide to accessible design and share it with staff.</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="checkpoint" value="c">
+                  <span>Propose a short course that teaches staff to create accessible resources, even though nobody asked for one.</span>
+                </label>
+              </fieldset>
+              <button type="submit" class="button">See what I did</button>
+              <p class="checkpoint__error" role="alert"></p>
+            </form>
+
+            <div class="checkpoint__result" tabindex="-1">
+              <!-- One feedback line per option. data-feedback must match the option's value. -->
+              <p data-feedback="a">The project would have delivered what was asked. Staff would have kept creating inaccessible resources, and the same clean-up would be needed again.</p>
+              <p data-feedback="b">A guide would be another compliance document that people need to read. It does not build capability.</p>
+              <p data-feedback="c">This is what I did. It meant winning support for work that was in nobody's plan.</p>
+              <h4>What I did</h4>
+              <p>I proposed the course. I pitched it to departments and leaders, wrote a briefing paper for the leadership team, and built it with their support. Several business areas have since made it part of their onboarding.</p>
+            </div>
+            <!-- STOP EDITING -->
+          </section>
+        </section>
+
+        <!-- ============ 5. DESIGN DECISIONS ============ -->
+        <section class="cs-section" id="decisions" aria-labelledby="decisions-title">
+          <h2 id="decisions-title">Design decisions</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> Two choices shaped the course. It shows what inaccessible content feels like before it mentions the law, and every knowledge check is a task staff meet in their own work.</p>
+
+
+          <div class="detail">
+            <h3>Was a course the right solution?</h3>
+            <p>The gap was knowledge. Educators had not been taught what makes a resource accessible, so I proposed a short course. A guide would have been another compliance document to read, and it would not build capability. I have since thought of a further option, described under “What I'd do next”.</p>
+
+            <!-- One <article class="decision"> per decision. Two to four is plenty. -->
+            <article class="decision">
+              <h3>Empathy before legislation</h3>
+              <dl>
+                <dt>Options I considered</dt>
+                <dd>Opening with the legal requirements, or opening with what a learner experiences.</dd>
+                <dt>Why I chose this</dt>
+                <dd>The slide shows real, everyday barriers that are not obvious to people without a disability. Learners who have low vision or ADHD relate to it instantly. I wanted to connect with the learner from the first screen.</dd>
+              </dl>
+            </article>
+            <article class="decision">
+              <h3>Scenarios from everyday school work</h3>
+              <dl>
+                <dt>Options I considered</dt>
+                <dd>Recall questions about the standards, or realistic tasks.</dd>
+                <dt>Why I chose this</dt>
+                <dd>Each scenario is a situation staff face in their everyday work, such as preparing slides for a parent evening or designing a maths worksheet.</dd>
+              </dl>
+              <figure class="media">
+                <img src="../assets/images/case-study-1/knowledge-check.png" width="872" height="736" alt="A knowledge check from the course. The question asks how to make deadlines highlighted in red accessible. The selected answer, make the red text bold and add a calendar icon, is marked correct, with the feedback: never use colour alone.">
+                <figcaption>A knowledge check from the colour lesson. The question is a task staff would meet at work.</figcaption>
+              </figure>
+            </article>
+          </div>
+
+          <!-- STOP EDITING -->
+        </section>
+
+        <!-- ============ 6. OUTCOME ============ -->
+        <section class="cs-section" id="outcome" aria-labelledby="outcome-title">
+          <h2 id="outcome-title">Outcome</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> The course went ahead with the support of leaders, 52 staff had taken it by the end of its first term, and several business areas have made it part of their onboarding. One educator's before-and-after example shows the kind of change the course aims for.</p>
+
+          <!-- Measured results only. Delete this whole <ul> if nothing was measured. -->
+          <ul class="stats">
+            <li><strong>52</strong> learners by the end of the first term</li>
+          </ul>
+
+          <div class="detail">
+            <h3>How I evaluated it</h3>
+            <p>What I know comes from learner numbers and from how other departments responded. The course was received very positively, and some departments made it part of their onboarding.</p>
+            <!-- One example, described in words. The two images were taken off the site
+                 because the educator has not confirmed they can be shown. -->
+            <h3>One example of change</h3>
+            <p>One educator made two one-page information resources, one before taking the course and one after. The first used four bright colour blocks, wavy outlines, small dense text and links that said “here”. The second used one colour palette, clear headings, more white space and links that said where they went. This is a single example, not a measure of the course's effect.</p>
+            <p>I have not included images of the two resources, to protect the educator's privacy. I am happy to talk through the example in an interview.</p>
+            <h3>What I know and what I don't</h3>
+            <p>I know that 52 people had taken the course by the end of its first term and that departments chose to adopt it. I do not have later learner numbers or the completion rate. Beyond the one example above, I do not know whether the resources staff create afterwards are more accessible. That second measure is the one that matters. To test it, I would review a sample of new resources against the same accessibility criteria, before and after staff take the course.</p>
+            <!-- Real quotes only. Delete the <blockquote> if you don't have one. -->
+            <blockquote class="quote">
+              <p>It's exciting to know that there is another accessibility advocate in the building!</p>
+              <footer>Senior ICT Engagement Advisor, Brisbane Catholic Education</footer>
+            </blockquote>
+            <h3>What I'd do next</h3>
+            <p>After the trial, as BCE staff began using Copilot more in their daily work, I had an idea for the next step: a ready-made prompt that any staff member can use while creating a resource, so that it is accessible and in line with the BCE style guide.</p>
+          </div>
+          <!-- STOP EDITING -->
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Previous / next links: built automatically from content/projects.js -->
+    <nav class="pager container" aria-label="More case studies" data-pager></nav>
+
+  </main>
+
+  <!-- FOOTER (the same on every page) -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span data-year>2026</span> Tetiana Khinevych</p>
+      <ul>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../accessibility.html">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../content/projects.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/interactions.js"></script>
+</body>
+</html>

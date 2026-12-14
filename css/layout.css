@@ -1,0 +1,83 @@
+/* =========================================================
+   LAYOUT — page width, header, footer and the big grids.
+   ========================================================= */
+
+.container {
+  width: 100%;
+  max-width: var(--width-page);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+.section { padding-block: var(--space-xl); }
+.section--tint { background: var(--color-accent-tint); }
+
+/* --- Header --- */
+.site-header { border-bottom: 1px solid var(--color-line); }
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding-block: var(--space-sm);
+}
+.site-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.site-nav ul {
+  display: flex;
+  gap: var(--space-xs) var(--space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-nav a {
+  display: inline-block;
+  padding: 0.6rem 0.15rem;       /* makes the tap target tall enough */
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.site-nav a:hover { border-bottom-color: var(--color-line); }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--color-accent); font-weight: 700; }
+
+/* --- Footer --- */
+.site-footer {
+  margin-top: var(--space-2xl);
+  background: var(--color-ink);
+  color: var(--color-bg);
+  padding-block: var(--space-lg);
+}
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+}
+.site-footer p { margin: 0; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); list-style: none; margin: 0; padding: 0; }
+.site-footer a { color: var(--color-bg); }
+.site-footer a:focus-visible { outline-color: var(--color-bg); }
+
+/* --- Simple page heading used on About, Contact, Accessibility --- */
+.page-intro { padding-block: var(--space-xl) var(--space-lg); }
+.page-intro p { font-size: var(--text-lg); color: var(--color-muted); }
+
+/* --- Two columns that stack on phones --- */
+.split { display: grid; gap: var(--space-lg); }
+@media (min-width: 52rem) {
+  .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: start; }
+}
+
+/* --- Case study: journey map on the left, story on the right --- */
+/* minmax(0, 1fr) stops the journey map's long row of steps from stretching the page on phones */
+.cs-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+.cs-content { min-width: 0; max-width: 46rem; }
+@media (min-width: 60rem) {
+  .cs-layout { grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+}

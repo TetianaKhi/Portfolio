@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility | Tetiana Khinevych</title>
+  <meta name="description" content="How this portfolio was designed and tested for accessibility.">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/display.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body data-root="">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER (the same on every page) -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-name" href="index.html">Tetiana Khinevych</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-intro prose">
+      <h1>Accessibility</h1>
+      <p>I design learning for everyone, so this site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.</p>
+
+      <h2>What I built in</h2>
+      <ul>
+        <li>Every page and interaction works with a keyboard alone, with a clear focus outline.</li>
+        <li>Text and controls meet AA colour contrast.</li>
+        <li>Body text uses Atkinson Hyperlegible, a typeface designed by the Braille Institute for readers with low vision.</li>
+        <li>Pages reflow down to a 320 pixel wide screen and text can be zoomed to 200%.</li>
+        <li>The Display settings button in the header offers dark mode, larger text and wider spacing.</li>
+        <li>Animation is switched off if your device asks for reduced motion.</li>
+        <li>Images have text alternatives and videos have captions and transcripts.</li>
+        <li>Headings, landmarks and labels are written for screen readers.</li>
+      </ul>
+
+      <!-- HIDDEN FOR NOW: the two sections inside this box do not show on the page.
+           To show them again, delete the word hidden from the line below. -->
+      <div hidden>
+      <h2>How it was tested</h2>
+      <!-- EDIT BELOW: only list checks you have actually done -->
+      <p>Testing is still under way. This list will grow as each check is finished.</p>
+      <ul>
+        <li>Planned: WAVE automated check of every page, once the site is published</li>
+        <!-- When a check is done, add a line like this one (without the arrows):
+             <li>Keyboard-only walkthrough of every page, December 2026</li> -->
+      </ul>
+
+      <h2>Known limits</h2>
+      <p>One thing sits outside this standard. The sample connections map needs JavaScript and has a light mode only; its List view gives the same content without the diagram.</p>
+      <!-- STOP EDITING -->
+      </div>
+      <!-- END OF HIDDEN SECTIONS -->
+
+      <h2>Tell me if something doesn't work</h2>
+      <p>If you have trouble using any part of this site, please <a href="contact.html">contact me</a> and I will fix it.</p>
+    </section>
+  </main>
+
+  <!-- FOOTER (the same on every page) -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span data-year>2026</span> Tetiana Khinevych</p>
+      <ul>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="accessibility.html" aria-current="page">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

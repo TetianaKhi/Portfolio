@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connections map: sample version | Tetiana Khinevych</title>
+<meta name="description" content="A sample version of an interactive connections map. Twelve practices sit in a circle around a teaching model, inside a ring of learning principles. All text is placeholder text.">
+<!--
+=====================================================================
+  CONNECTIONS MAP: SAMPLE VERSION
+  A recreation of the layout and interactions of a tool built for a
+  client. All text and connections are placeholders. The client's
+  wording, branding and graphics are not in this file.
+=====================================================================
+  HOW TO EDIT
+  All words live in the "EDITABLE CONTENT" block further down.
+  You should not need to touch the styles or the code under it.
+  - Rename a practice:   change its  name  and  abbr  (abbr is the letter in the circle)
+  - Change a connection: edit the  connections  list. Order of connections = order shown
+  - Keep every quote " and comma , in place. If the page goes blank
+    after an edit, a missing comma or quote is the usual cause.
+  Direct links: add #a, #b ... #l, #model or #principles to the page
+  address to open that panel straight away.
+=====================================================================
+-->
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1b2a41;        /* text, outlines */
+  --muted: #4a5568;      /* secondary text */
+  --line: #c9d1dc;       /* quiet lines and borders */
+  --paper: #ffffff;
+  --wash: #f3f6fa;       /* pale panels */
+  --accent: #0b5cad;     /* buttons, links, highlighted connections */
+  --accent-wash: #e6f0fb;
+  --ring: #d9822b;       /* outer ring (decoration only, never text) */
+  --ring-wash: #fff8f0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--paper); }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: 78rem; margin: 0 auto; padding: 0 1rem; }
+
+/* Sample notice */
+.sample-bar { background: var(--ink); color: #fff; padding: .6rem 0; font-size: .95rem; }
+.sample-bar .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between; }
+.sample-bar a { color: #fff; }
+.sample-bar :focus-visible { outline-color: #fff; }
+
+/* Title, purpose and the Diagram / List switch */
+.intro { background: var(--wash); border-bottom: 1px solid var(--line); padding: 1.5rem 0; }
+.intro .wrap { display: grid; gap: 1rem; }
+.intro h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.2; }
+.intro p { max-width: 62ch; margin-top: .5rem; }
+.toggle { display: flex; gap: .5rem; }
+.btn { border: 2px solid var(--accent); background: var(--paper); color: var(--accent); border-radius: .4rem; padding: .45rem 1rem; font-weight: 600; }
+.btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+@media (min-width: 48rem) { .intro .wrap { grid-template-columns: 1fr auto; align-items: end; } }
+
+/* Two columns on wide screens: overview on the left, details on the right */
+.layout { display: grid; gap: 1.5rem; padding-block: 1.5rem 3rem; }
+@media (min-width: 62.5rem) { .layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; } }
+
+/* ----- Diagram. --u is one thousandth of the diagram's width, set by the code. ----- */
+.map { position: relative; width: 100%; aspect-ratio: 1; --u: .6px; }
+.map svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.link { fill: none; stroke: var(--line); stroke-width: 3; }
+.map.focus .link { stroke: #e3e8ef; }
+.map.focus .link.on { stroke: var(--accent); stroke-width: 6; }
+.node, .hub, .ring-btn { position: absolute; transform: translate(-50%, -50%); }
+.node { width: max(28px, calc(96 * var(--u))); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); padding: 0; display: grid; place-items: center; font-weight: 700; font-size: max(13px, calc(34 * var(--u))); }
+.node.linked { border: 3px dashed var(--accent); background: var(--accent-wash); }
+.node.on, .node.sel { background: var(--ink); color: #fff; border-style: solid; border-color: var(--ink); }
+.node.sel { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink); }
+.lbl { position: absolute; transform: translate(-50%, -50%); width: calc(150 * var(--u)); text-align: center; font-size: max(11px, calc(19 * var(--u))); line-height: 1.2; background: rgba(255, 255, 255, .88); border-radius: .25rem; pointer-events: none; }
+.map.small .lbl { display: none; }
+.hub { left: 50%; top: 50%; width: calc(240 * var(--u)); aspect-ratio: 1; border-radius: 50%; border: 0; padding: 0; background: none; }
+.hub svg { width: 100%; height: 100%; display: block; }
+.ring-btn { left: 50%; top: 3%; border: 2px solid var(--ink); background: var(--paper); border-radius: 2rem; padding: .15rem .7rem; font-weight: 600; font-size: max(11px, calc(19 * var(--u))); white-space: nowrap; }
+.caption-box { margin-top: .75rem; padding: .6rem .8rem; background: var(--wash); border-left: 4px solid var(--ink); min-height: 3.6rem; }
+.caption-box b { display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .75rem; font-size: .9rem; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: .4rem; }
+.sw { display: inline-block; width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid var(--ink); }
+.sw.line { border: 0; border-radius: 0; height: 3px; width: 1.4rem; background: var(--accent); }
+.sw.model { background: conic-gradient(#b7791f 0 33%, #2f7d4f 33% 66%, #2b6cb0 66%); }
+.sw.ring { border: 4px solid var(--ring); }
+
+/* ----- List view ----- */
+.cards { display: grid; gap: .6rem; }
+.fw-cards { display: grid; gap: .6rem; margin-bottom: 1rem; }
+@media (min-width: 34rem) { .cards, .fw-cards { grid-template-columns: 1fr 1fr; } }
+.card-btn { width: 100%; text-align: left; display: grid; grid-template-columns: auto 1fr; gap: .2rem .7rem; align-items: center; border: 2px solid var(--line); border-radius: .5rem; background: var(--paper); padding: .7rem .8rem; }
+.card-btn .ab { grid-row: span 2; width: 2.4rem; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 700; }
+.card-btn strong { font-size: 1.05rem; }
+.card-btn span.sub { color: var(--muted); font-size: .92rem; }
+.card-btn[aria-pressed="true"] { border-color: var(--ink); background: var(--wash); }
+.card-btn[aria-pressed="true"] .ab { background: var(--ink); color: #fff; }
+
+/* ----- Details panel ----- */
+.panel { border: 2px solid var(--ink); border-radius: .6rem; background: var(--paper); }
+.p-head { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; padding: 1rem; border-bottom: 1px solid var(--line); background: var(--wash); border-radius: .5rem .5rem 0 0; }
+.p-head .ab { width: 3rem; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.2rem; }
+.p-head div { flex: 1 1 12rem; }
+.p-head .kind { font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.p-head h2, .welcome h2 { font-size: 1.4rem; line-height: 1.25; }
+.p-body { padding: 1rem; display: grid; gap: 1rem; }
+.callout { background: var(--accent-wash); border-left: 4px solid var(--accent); padding: .8rem 1rem; }
+.callout h3 { font-size: 1rem; margin-bottom: .25rem; }
+.how { display: grid; gap: .6rem; }
+.how li { display: grid; grid-template-columns: 2rem 1fr; gap: .6rem; }
+.how .n { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 700; }
+.tabs { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 2px solid var(--line); }
+.tabs [role="tab"] { border: 0; background: none; padding: .5rem .8rem; font-weight: 600; color: var(--muted); border-bottom: 4px solid transparent; margin-bottom: -2px; }
+.tabs [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tabpanel { display: grid; gap: .75rem; }
+.t { font-size: 1.1rem; }
+.lead { color: var(--muted); }
+.conn { display: grid; gap: .6rem; }
+.conn li, .fw-list > li { border: 1px solid var(--line); border-radius: .5rem; padding: .7rem .8rem; }
+.conn h4 { font-size: 1rem; display: flex; align-items: center; gap: .5rem; margin-bottom: .2rem; }
+.rank { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: .85rem; }
+.phases { display: grid; gap: .6rem; }
+.phase { border-left: 6px solid var(--c); padding: .3rem 0 .3rem .8rem; }
+.phase h4, .fw-list dt { font-size: 1rem; font-weight: 700; }
+.groups { display: grid; gap: .6rem; }
+.groups .g { font-weight: 700; }
+.groups ul { list-style: disc; padding-left: 1.2rem; }
+.fw-list { display: grid; gap: .75rem; }
+.fw-list h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+.fw-list dt { border-left: 6px solid var(--c); padding-left: .6rem; margin-top: .4rem; }
+.fw-list dd { padding-left: calc(.6rem + 6px); }
+.fw-list a { display: inline-block; margin-top: .5rem; font-weight: 600; }
+noscript p { max-width: 62ch; margin: 2rem auto; padding: 0 1rem; }
+
+@media (prefers-reduced-motion: no-preference) { .link, .node { transition: stroke .15s, background-color .15s; } }
+@media print { .sample-bar a, .toggle, .btn { display: none; } .layout { display: block; } }
+</style>
+</head>
+<body>
+
+<div class="sample-bar"><div class="wrap">
+  <p><strong>Sample version.</strong> The layout and interactions come from the real tool. All text and connections here are placeholders.</p>
+  <a href="../case-study-2.html">Back to the case study</a>
+</div></div>
+
+<header class="intro"><div class="wrap">
+  <div>
+    <h1 id="page-title"></h1>
+    <p id="page-purpose"></p>
+  </div>
+  <div class="toggle" role="group" aria-label="Choose view">
+    <button type="button" class="btn" data-view="map" aria-pressed="true">Diagram</button>
+    <button type="button" class="btn" data-view="list" aria-pressed="false">List</button>
+  </div>
+</div></header>
+
+<main class="wrap layout">
+  <section aria-labelledby="overview-h">
+    <h2 id="overview-h" class="sr-only">Connections overview</h2>
+    <div id="overview"></div>
+  </section>
+  <section class="panel" id="panel" tabindex="-1" aria-label="Details"></section>
+</main>
+
+<noscript><p>This sample needs JavaScript to draw the diagram. The case study page describes the tool and shows screenshots.</p></noscript>
+
+<!-- =====================================================================
+     EDITABLE CONTENT: edit text and connections here
+     ===================================================================== -->
+<script>
+const SETTINGS = {
+  title: "Twelve practices: how they connect",
+  purpose: "This sample shows how twelve practices work together, and how each one links to a teaching model and a set of learning principles. The connections are examples, not a fixed set.",
+  usingWellHeading: "Using this resource well",
+  usingWell: "Sample text. In the real tool, this note suggests starting with the learner's needs, then exploring which practices respond to them."
+};
+
+/* The model in the centre of the diagram. */
+const MODEL = {
+  name: "Teaching model",
+  description: "Sample text. In the real tool, this panel introduces the organisation's teaching model. Each practice below shows how it is used in each phase.",
+  phases: [
+    { key: "focus",  label: "Focus",   colour: "#1b2a41" },
+    { key: "phase1", label: "Phase 1", colour: "#b7791f" },
+    { key: "phase2", label: "Phase 2", colour: "#2f7d4f" },
+    { key: "phase3", label: "Phase 3", colour: "#2b6cb0" }
+  ]
+};
+
+/* The outer ring of the diagram. */
+const PRINCIPLES = {
+  name: "Learning principles",
+  description: "Sample text. In the real tool, this panel explains the research on how people learn. Each practice below lists the principles it draws on."
+};
+
+/* The twelve practices, in the order they appear around the circle. */
+const PRACTICES = [
+  {
+    id: "a",
+    name: "Practice A",
+    abbr: "A",
+    statement: "Sample statement for Practice A. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "b", statement: "Sample text. In the real tool, this explains how Practice A and Practice B work together." },
+        { id: "e", statement: "Sample text. In the real tool, this explains how Practice A and Practice E work together." },
+        { id: "h", statement: "Sample text. In the real tool, this explains how Practice A and Practice H work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice A keeps the learner in focus.",
+      phase1: "Sample text: what Practice A looks like in phase 1.",
+      phase2: "Sample text: what Practice A looks like in phase 2.",
+      phase3: "Sample text: what Practice A looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 1", text: "Sample principle text." } ] },
+        { group: "Sample group 2", items: [ { label: "Principle 7", text: "Sample principle text." } ] }
+    ]
+  },
+  {
+    id: "b",
+    name: "Practice B",
+    abbr: "B",
+    statement: "Sample statement for Practice B. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "a", statement: "Sample text. In the real tool, this explains how Practice B and Practice A work together." },
+        { id: "c", statement: "Sample text. In the real tool, this explains how Practice B and Practice C work together." },
+        { id: "i", statement: "Sample text. In the real tool, this explains how Practice B and Practice I work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice B keeps the learner in focus.",
+      phase1: "Sample text: what Practice B looks like in phase 1.",
+      phase2: "Sample text: what Practice B looks like in phase 2.",
+      phase3: "Sample text: what Practice B looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 2", text: "Sample principle text." } ] }
+    ]
+  },
+  {
+    id: "c",
+    name: "Practice C",
+    abbr: "C",
+    statement: "Sample statement for Practice C. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "b", statement: "Sample text. In the real tool, this explains how Practice C and Practice B work together." },
+        { id: "f", statement: "Sample text. In the real tool, this explains how Practice C and Practice F work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice C keeps the learner in focus.",
+      phase1: "Sample text: what Practice C looks like in phase 1.",
+      phase2: "Sample text: what Practice C looks like in phase 2.",
+      phase3: "Sample text: what Practice C looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 3", text: "Sample principle text." } ] },
+        { group: "Sample group 4", items: [ { label: "Principle 9", text: "Sample principle text." } ] }
+    ]
+  },
+  {
+    id: "d",
+    name: "Practice D",
+    abbr: "D",
+    statement: "Sample statement for Practice D. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "g", statement: "Sample text. In the real tool, this explains how Practice D and Practice G work together." },
+        { id: "k", statement: "Sample text. In the real tool, this explains how Practice D and Practice K work together." },
+        { id: "a", statement: "Sample text. In the real tool, this explains how Practice D and Practice A work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice D keeps the learner in focus.",
+      phase1: "Sample text: what Practice D looks like in phase 1.",
+      phase2: "Sample text: what Practice D looks like in phase 2.",
+      phase3: "Sample text: what Practice D looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 4", text: "Sample principle text." } ] }
+    ]
+  },
+  {
+    id: "e",
+    name: "Practice E",
+    abbr: "E",
+    statement: "Sample statement for Practice E. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "a", statement: "Sample text. In the real tool, this explains how Practice E and Practice A work together." },
+        { id: "j", statement: "Sample text. In the real tool, this explains how Practice E and Practice J work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice E keeps the learner in focus.",
+      phase1: "Sample text: what Practice E looks like in phase 1.",
+      phase2: "Sample text: what Practice E looks like in phase 2.",
+      phase3: "Sample text: what Practice E looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 5", text: "Sample principle text." } ] },
+        { group: "Sample group 3", items: [ { label: "Principle 11", text: "Sample principle text." } ] }
+    ]
+  },
+  {
+    id: "f",
+    name: "Practice F",
+    abbr: "F",
+    statement: "Sample statement for Practice F. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "c", statement: "Sample text. In the real tool, this explains how Practice F and Practice C work together." },
+        { id: "l", statement: "Sample text. In the real tool, this explains how Practice F and Practice L work together." },
+        { id: "h", statement: "Sample text. In the real tool, this explains how Practice F and Practice H work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice F keeps the learner in focus.",
+      phase1: "Sample text: what Practice F looks like in phase 1.",
+      phase2: "Sample text: what Practice F looks like in phase 2.",
+      phase3: "Sample text: what Practice F looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 6", text: "Sample principle text." } ] }
+    ]
+  },
+  {
+    id: "g",
+    name: "Practice G",
+    abbr: "G",
+    statement: "Sample statement for Practice G. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "d", statement: "Sample text. In the real tool, this explains how Practice G and Practice D work together." },
+        { id: "i", statement: "Sample text. In the real tool, this explains how Practice G and Practice I work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice G keeps the learner in focus.",
+      phase1: "Sample text: what Practice G looks like in phase 1.",
+      phase2: "Sample text: what Practice G looks like in phase 2.",
+      phase3: "Sample text: what Practice G looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 1", text: "Sample principle text." } ] },
+        { group: "Sample group 2", items: [ { label: "Principle 13", text: "Sample principle text." } ] }
+    ]
+  },
+  {
+    id: "h",
+    name: "Practice H",
+    abbr: "H",
+    statement: "Sample statement for Practice H. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "a", statement: "Sample text. In the real tool, this explains how Practice H and Practice A work together." },
+        { id: "f", statement: "Sample text. In the real tool, this explains how Practice H and Practice F work together." },
+        { id: "k", statement: "Sample text. In the real tool, this explains how Practice H and Practice K work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice H keeps the learner in focus.",
+      phase1: "Sample text: what Practice H looks like in phase 1.",
+      phase2: "Sample text: what Practice H looks like in phase 2.",
+      phase3: "Sample text: what Practice H looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 2", text: "Sample principle text." } ] }
+    ]
+  },
+  {
+    id: "i",
+    name: "Practice I",
+    abbr: "I",
+    statement: "Sample statement for Practice I. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "b", statement: "Sample text. In the real tool, this explains how Practice I and Practice B work together." },
+        { id: "g", statement: "Sample text. In the real tool, this explains how Practice I and Practice G work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice I keeps the learner in focus.",
+      phase1: "Sample text: what Practice I looks like in phase 1.",
+      phase2: "Sample text: what Practice I looks like in phase 2.",
+      phase3: "Sample text: what Practice I looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 3", text: "Sample principle text." } ] },
+        { group: "Sample group 4", items: [ { label: "Principle 15", text: "Sample principle text." } ] }
+    ]
+  },
+  {
+    id: "j",
+    name: "Practice J",
+    abbr: "J",
+    statement: "Sample statement for Practice J. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "e", statement: "Sample text. In the real tool, this explains how Practice J and Practice E work together." },
+        { id: "l", statement: "Sample text. In the real tool, this explains how Practice J and Practice L work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice J keeps the learner in focus.",
+      phase1: "Sample text: what Practice J looks like in phase 1.",
+      phase2: "Sample text: what Practice J looks like in phase 2.",
+      phase3: "Sample text: what Practice J looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 4", text: "Sample principle text." } ] }
+    ]
+  },
+  {
+    id: "k",
+    name: "Practice K",
+    abbr: "K",
+    statement: "Sample statement for Practice K. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "d", statement: "Sample text. In the real tool, this explains how Practice K and Practice D work together." },
+        { id: "h", statement: "Sample text. In the real tool, this explains how Practice K and Practice H work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice K keeps the learner in focus.",
+      phase1: "Sample text: what Practice K looks like in phase 1.",
+      phase2: "Sample text: what Practice K looks like in phase 2.",
+      phase3: "Sample text: what Practice K looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 5", text: "Sample principle text." } ] },
+        { group: "Sample group 3", items: [ { label: "Principle 17", text: "Sample principle text." } ] }
+    ]
+  },
+  {
+    id: "l",
+    name: "Practice L",
+    abbr: "L",
+    statement: "Sample statement for Practice L. In the real tool, this sentence explains what strengthens the practice.",
+    connections: [
+        { id: "f", statement: "Sample text. In the real tool, this explains how Practice L and Practice F work together." },
+        { id: "j", statement: "Sample text. In the real tool, this explains how Practice L and Practice J work together." }
+    ],
+    model: {
+      focus: "Sample text: how Practice L keeps the learner in focus.",
+      phase1: "Sample text: what Practice L looks like in phase 1.",
+      phase2: "Sample text: what Practice L looks like in phase 2.",
+      phase3: "Sample text: what Practice L looks like in phase 3."
+    },
+    principles: [
+      { group: "Sample group 1", items: [ { label: "Principle 6", text: "Sample principle text." } ] }
+    ]
+  }
+];
+</script>
+<!-- ===================== END OF EDITABLE CONTENT ===================== -->
+
+<script>
+(function () {
+"use strict";
+
+var byId = {};
+PRACTICES.forEach(function (p) { byId[p.id] = p; });
+function valid(id) { return (id && (byId[id] || id === "model" || id === "principles")) ? id : null; }
+function reduceMotion() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function names(p) { return p.connections.map(function (c) { return byId[c.id] ? byId[c.id].name : c.id; }); }
+
+/* Small helper that builds an element: el("p", { class: "lead" }, "text", childElement) */
+function el(tag, attrs) {
+  var n = document.createElement(tag), k, i;
+  for (k in (attrs || {})) {
+    var v = attrs[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (i = 2; i < arguments.length; i++) add(n, arguments[i]);
+  return n;
+}
+function add(n, c) {
+  if (c === null || c === undefined || c === false) return;
+  if (Array.isArray(c)) c.forEach(function (x) { add(n, x); });
+  else n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+}
+
+/* ---- what is showing right now ---- */
+var state = { view: "map", sel: valid(location.hash.slice(1)), tab: "conn", hover: null };
+try { if (localStorage.getItem("mapView") === "list") state.view = "list"; } catch (e) {}
+var pending = null;          /* where keyboard focus should go after the next redraw */
+var overview = document.getElementById("overview");
+var panel = document.getElementById("panel");
+var titleEl = null;
+
+/* ---- diagram geometry: twelve points on a circle, in a 1000 x 1000 box ---- */
+var N = PRACTICES.length, C = 500, R = 380;
+var POS = PRACTICES.map(function (p, i) {
+  var a = (-90 + 180 / N + i * 360 / N) * Math.PI / 180;
+  return { a: a, x: C + R * Math.cos(a), y: C + R * Math.sin(a) };
+});
+var IDX = {};
+PRACTICES.forEach(function (p, i) { IDX[p.id] = i; });
+var LINKS = [];
+PRACTICES.forEach(function (p) {
+  p.connections.forEach(function (c) {
+    if (IDX[c.id] === undefined) return;
+    var key = [p.id, c.id].sort().join("|");
+    if (LINKS.some(function (l) { return l.key === key; })) return;
+    var s = POS[IDX[p.id]], t = POS[IDX[c.id]], mx = (s.x + t.x) / 2 - C, my = (s.y + t.y) / 2 - C, k = 0.45;
+    LINKS.push({ key: key, a: p.id, b: c.id, d: "M" + s.x.toFixed(1) + "," + s.y.toFixed(1) + " Q" + (C + mx * k).toFixed(1) + "," + (C + my * k).toFixed(1) + " " + t.x.toFixed(1) + "," + t.y.toFixed(1) });
+  });
+});
+
+var WHEEL = '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+  '<circle cx="50" cy="50" r="48" fill="#fff" stroke="#1b2a41" stroke-width="2"/>' +
+  '<path d="M50 50 L50 6 A44 44 0 0 1 88.1 72 Z" fill="#b7791f"/>' +
+  '<path d="M50 50 L88.1 72 A44 44 0 0 1 11.9 72 Z" fill="#2f7d4f"/>' +
+  '<path d="M50 50 L11.9 72 A44 44 0 0 1 50 6 Z" fill="#2b6cb0"/>' +
+  '<circle cx="50" cy="50" r="20" fill="#1b2a41" stroke="#fff" stroke-width="3"/></svg>';
+
+/* ---- open a panel (a practice, "model", "principles", or nothing for the overview) ---- */
+function open(id, o) {
+  o = o || {};
+  id = valid(id);
+  if (o.tab) state.tab = o.tab; else if (id && byId[id] && id !== state.sel) state.tab = "conn";
+  var from = state.sel;
+  state.sel = id;
+  try { history.replaceState(null, "", id ? "#" + id : location.pathname + location.search); } catch (e) {}
+  pending = o.focus ? "title" : (o.returnTo ? o.returnTo : null);
+  if (from !== id) panel.scrollTop = 0;
+  drawPanel(); updateOverview(); settleFocus();
+}
+function goHome() { open(null, { returnTo: state.sel || "title" }); }
+
+function settleFocus() {
+  var p = pending; pending = null;
+  if (!p) return;
+  if (p === "title") {
+    if (titleEl) titleEl.focus({ preventScroll: true });
+    if (window.matchMedia("(max-width: 999px)").matches) panel.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+  } else if (p === "tab") {
+    var t = panel.querySelector('[role="tab"][aria-selected="true"]'); if (t) t.focus();
+  } else {
+    var n = overview.querySelector('[data-id="' + p + '"]');
+    (n || titleEl) && (n || titleEl).focus();
+  }
+}
+
+/* ---- overview: diagram or list ---- */
+var mapEl = null, capEl = null;
+function drawOverview() {
+  overview.textContent = "";
+  mapEl = capEl = null;
+  if (state.view === "map") drawMap(); else drawList();
+  updateOverview();
+}
+
+function drawMap() {
+  mapEl = el("div", { class: "map" });
+  var svg = '<svg class="lines" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">' +
+    '<circle cx="500" cy="500" r="470" fill="none" stroke="#d9822b" stroke-width="34"/>' +
+    '<circle cx="500" cy="500" r="452" fill="#fff8f0"/>' +
+    LINKS.map(function (l) { return '<path class="link" data-a="' + l.a + '" data-b="' + l.b + '" d="' + l.d + '"/>'; }).join("") + "</svg>";
+  mapEl.innerHTML = svg;
+  var hub = el("button", { type: "button", class: "hub", "data-id": "model", "aria-label": MODEL.name + ": see how each practice connects", onclick: function () { open("model", { focus: true }); } });
+  hub.innerHTML = WHEEL;
+  mapEl.appendChild(hub);
+  mapEl.appendChild(el("button", { type: "button", class: "ring-btn", "data-id": "principles", "aria-label": PRINCIPLES.name + ": see how each practice connects", onclick: function () { open("principles", { focus: true }); } }, PRINCIPLES.name));
+  PRACTICES.forEach(function (p, i) {
+    var q = POS[i], lr = R - 135;
+    var setH = function () { state.hover = p.id; updateOverview(); }, clearH = function () { state.hover = null; updateOverview(); };
+    mapEl.appendChild(el("button", { type: "button", class: "node", "data-id": p.id, style: "left:" + (q.x / 10) + "%;top:" + (q.y / 10) + "%", "aria-label": p.name,
+      onmouseenter: setH, onmouseleave: clearH, onfocus: setH, onblur: clearH, onclick: function () { open(p.id, { focus: true }); } },
+      el("span", { "aria-hidden": "true" }, p.abbr)));
+    mapEl.appendChild(el("span", { class: "lbl", "aria-hidden": "true", style: "left:" + ((C + lr * Math.cos(q.a)) / 10) + "%;top:" + ((C + lr * Math.sin(q.a)) / 10) + "%" }, p.name));
+  });
+  capEl = el("p", { class: "caption-box", "aria-live": "polite" });
+  var legend = el("ul", { class: "legend", "aria-label": "Diagram key" },
+    el("li", null, el("span", { class: "sw" }), "Practice"),
+    el("li", null, el("span", { class: "sw line" }), "Connection"),
+    el("li", null, el("span", { class: "sw model" }), MODEL.name + " (centre)"),
+    el("li", null, el("span", { class: "sw ring" }), PRINCIPLES.name + " (outer ring)"));
+  add(overview, [mapEl, capEl, legend]);
+  /* keep sizes in step with the diagram's width */
+  if (window.ResizeObserver) {
+    new ResizeObserver(function (e) {
+      var u = e[0].contentRect.width / 1000;
+      mapEl && mapEl.style.setProperty("--u", u + "px");
+      mapEl && mapEl.classList.toggle("small", u < 0.5);
+    }).observe(mapEl);
+  }
+}
+
+function drawList() {
+  var card = function (id, abbr, name, sub) {
+    return el("button", { type: "button", class: "card-btn", "data-id": id, "aria-pressed": "false", onclick: function () { open(id, { focus: true }); } },
+      el("span", { class: "ab", "aria-hidden": "true" }, abbr), el("strong", null, name), el("span", { class: "sub" }, sub));
+  };
+  add(overview, [
+    el("div", { class: "fw-cards" },
+      card("model", "M", MODEL.name, "How each practice is used in each phase"),
+      card("principles", "P", PRINCIPLES.name, "The principles each practice draws on")),
+    el("ul", { class: "cards" }, PRACTICES.map(function (p) { return el("li", null, card(p.id, p.abbr, p.name, "Connects with: " + names(p).join(", "))); }))
+  ]);
+}
+
+/* Update highlights without rebuilding, so hover and keyboard focus stay put */
+function updateOverview() {
+  document.querySelectorAll(".toggle .btn").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-view") === state.view ? "true" : "false"); });
+  if (state.view === "list") {
+    overview.querySelectorAll(".card-btn").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-id") === state.sel ? "true" : "false"); });
+    return;
+  }
+  if (!mapEl) return;
+  var fid = state.hover || (byId[state.sel] ? state.sel : null), f = fid && byId[fid];
+  var linked = {};
+  if (f) f.connections.forEach(function (c) { linked[c.id] = true; });
+  mapEl.classList.toggle("focus", !!f);
+  mapEl.querySelectorAll(".node").forEach(function (n) {
+    var id = n.getAttribute("data-id");
+    n.classList.toggle("on", fid === id);
+    n.classList.toggle("linked", !!linked[id]);
+    n.classList.toggle("sel", state.sel === id);
+    n.setAttribute("aria-pressed", state.sel === id ? "true" : "false");
+  });
+  mapEl.querySelectorAll(".link").forEach(function (l) {
+    l.classList.toggle("on", !!f && (l.getAttribute("data-a") === fid || l.getAttribute("data-b") === fid));
+  });
+  var head = f ? f.name : "Select a practice, the centre wheel or " + PRINCIPLES.name;
+  var sub = f ? "Connects with: " + names(f).join(" · ") : "Details appear in the panel";
+  if (capEl.getAttribute("data-text") !== head + sub) {
+    capEl.setAttribute("data-text", head + sub);
+    capEl.textContent = "";
+    add(capEl, [el("b", null, head), el("span", null, sub)]);
+  }
+}
+
+/* ---- details panel ---- */
+function head(kind, abbr, title) {
+  titleEl = el("h2", { tabindex: "-1" }, title);
+  return el("div", { class: "p-head" },
+    el("span", { class: "ab", "aria-hidden": "true" }, abbr),
+    el("div", null, kind ? el("p", { class: "kind" }, kind) : null, titleEl),
+    el("button", { type: "button", class: "btn", onclick: goHome }, "Back to overview"));
+}
+function groupList(p) {
+  return el("div", { class: "groups" }, p.principles.map(function (g) {
+    return el("div", null, el("p", { class: "g" }, g.group),
+      el("ul", null, g.items.map(function (it) { return el("li", null, el("b", null, it.label + ": "), it.text); })));
+  }));
+}
+
+function drawPanel() {
+  panel.textContent = "";
+  var s = state.sel;
+  if (!s) add(panel, welcome());
+  else if (s === "model" || s === "principles") add(panel, frameworkPanel(s));
+  else add(panel, practicePanel(byId[s]));
+}
+
+function welcome() {
+  titleEl = el("h2", { tabindex: "-1" }, "Explore the connections");
+  return el("div", { class: "p-body welcome" }, titleEl,
+    el("p", null, "Every part of the diagram can be selected. Details appear in this panel."),
+    el("ul", { class: "how" },
+      el("li", null, el("span", { class: "n", "aria-hidden": "true" }, "1"), el("span", null, el("b", null, "Select a practice"), " around the diagram to read its statement, its connections, and how it links to the " + MODEL.name.toLowerCase() + " and the " + PRINCIPLES.name.toLowerCase() + ".")),
+      el("li", null, el("span", { class: "n", "aria-hidden": "true" }, "2"), el("span", null, el("b", null, "Select the wheel in the centre"), " to see how every practice connects to the " + MODEL.name.toLowerCase() + ".")),
+      el("li", null, el("span", { class: "n", "aria-hidden": "true" }, "3"), el("span", null, el("b", null, "Select " + PRINCIPLES.name), " at the top of the ring to see the principles behind every practice."))),
+    el("p", null, "Tip: point to a practice, or move to it with the Tab key, to preview its connections. Prefer a list? Choose ", el("b", null, "List"), " at the top of the page. Press Escape to come back to this overview."),
+    el("div", { class: "callout" }, el("h3", null, SETTINGS.usingWellHeading), el("p", null, SETTINGS.usingWell)));
+}
+
+function practicePanel(p) {
+  var tabs = [["conn", "Connections"], ["model", MODEL.name], ["principles", PRINCIPLES.name]];
+  var lower = p.name;
+  var bodies = {
+    conn: function () { return [
+      el("h3", { class: "t" }, "Explore the connections"),
+      el("p", { class: "lead" }, "A starting point for exploring how practices work together."),
+      el("ol", { class: "conn" }, p.connections.map(function (c, i) {
+        var o = byId[c.id] || { name: c.id };
+        return el("li", null, el("h4", null, el("span", { class: "rank", "aria-hidden": "true" }, String(i + 1)), el("span", { class: "sr-only" }, "Connection " + (i + 1) + ": "), o.name), el("p", null, c.statement));
+      }))]; },
+    model: function () { return [
+      el("h3", { class: "t" }, MODEL.name),
+      el("p", { class: "lead" }, "How " + lower + " is used in each phase."),
+      el("ul", { class: "phases" }, MODEL.phases.map(function (ph) { return el("li", { class: "phase", style: "--c:" + ph.colour }, el("h4", null, ph.label), el("p", null, p.model[ph.key] || "")); }))]; },
+    principles: function () { return [
+      el("h3", { class: "t" }, PRINCIPLES.name),
+      el("p", { class: "lead" }, "The principles that " + lower + " draws on."),
+      groupList(p)]; }
+  };
+  var setTab = function (k) { state.tab = k; pending = "tab"; drawPanel(); settleFocus(); };
+  var keys = tabs.map(function (t) { return t[0]; });
+  var tablist = el("div", { class: "tabs", role: "tablist", "aria-label": p.name + " details" }, tabs.map(function (t) {
+    var on = t[0] === state.tab;
+    return el("button", { type: "button", role: "tab", id: "tab-" + t[0], "aria-controls": "tp-" + t[0], "aria-selected": on ? "true" : "false", tabindex: on ? "0" : "-1",
+      onclick: function () { setTab(t[0]); },
+      onkeydown: function (e) {
+        var i = keys.indexOf(t[0]), j = -1;
+        if (e.key === "ArrowRight") j = (i + 1) % keys.length;
+        else if (e.key === "ArrowLeft") j = (i + keys.length - 1) % keys.length;
+        else if (e.key === "Home") j = 0;
+        else if (e.key === "End") j = keys.length - 1;
+        if (j > -1) { e.preventDefault(); setTab(keys[j]); }
+      } }, t[1]);
+  }));
+  return [head("Practice", p.abbr, p.name),
+    el("div", { class: "p-body" },
+      el("div", { class: "callout" }, el("h3", null, "Statement of connection"), el("p", null, p.statement)),
+      tablist,
+      tabs.map(function (t) { var on = t[0] === state.tab; return el("div", { role: "tabpanel", id: "tp-" + t[0], "aria-labelledby": "tab-" + t[0], tabindex: "0", class: "tabpanel", hidden: !on }, on ? bodies[t[0]]() : null); }))];
+}
+
+function frameworkPanel(k) {
+  var f = k === "model" ? MODEL : PRINCIPLES;
+  return [head("", k === "model" ? "M" : "P", f.name),
+    el("div", { class: "p-body" },
+      el("p", null, f.description),
+      el("h3", { class: "t" }, "How each practice connects"),
+      el("ul", { class: "fw-list" }, PRACTICES.map(function (p) {
+        return el("li", null, el("h3", null, p.name),
+          k === "model"
+            ? el("dl", null, MODEL.phases.map(function (ph) { return [el("dt", { style: "--c:" + ph.colour }, ph.label), el("dd", null, p.model[ph.key] || "")]; }))
+            : groupList(p),
+          el("a", { href: "#" + p.id, onclick: function (e) { e.preventDefault(); open(p.id, { focus: true, tab: k }); } }, "Open " + p.name));
+      })))];
+}
+
+/* ---- start ---- */
+document.getElementById("page-title").textContent = SETTINGS.title;
+document.getElementById("page-purpose").textContent = SETTINGS.purpose;
+document.querySelectorAll(".toggle .btn").forEach(function (b) {
+  b.addEventListener("click", function () {
+    state.view = b.getAttribute("data-view");
+    try { localStorage.setItem("mapView", state.view); } catch (e) {}
+    drawOverview();
+  });
+});
+window.addEventListener("hashchange", function () { var id = valid(location.hash.slice(1)); if (id !== state.sel) open(id); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && state.sel) goHome(); });
+drawOverview();
+drawPanel();
+})();
+</script>
+</body>
+</html>

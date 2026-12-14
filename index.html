@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT: the text shown in the browser tab and in Google results -->
+  <title>Tetiana Khinevych | Learning Experience Designer, Brisbane</title>
+  <meta name="description" content="Tetiana Khinevych, Learning Experience Designer in Brisbane. Case studies in blended, digital and accessible learning design.">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/display.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body data-root="">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER (the same on every page) -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-name" href="index.html">Tetiana Khinevych</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero container">
+      <!-- EDIT BELOW: your introduction -->
+      <p class="hero__role">Learning Experience Designer in Brisbane</p>
+      <h1>I own learning from the first question to the measured result</h1>
+      <p class="hero__lead">I find the real performance problem, design for the people who have to use it, and build it to be accessible, clear to look at and satisfying to use. In my current role I design professional learning for 5,500+ staff across 146 schools.</p>
+      <!-- STOP EDITING -->
+
+      <div class="button-row">
+        <a class="button" href="#work">See my case studies</a>
+        <a class="button button--outline" href="assets/files/resume.pdf" target="_blank" rel="noopener">Open résumé <small>(PDF, opens in a new tab)</small></a>
+      </div>
+
+      <!-- The path: shows visitors how every case study is organised -->
+      <p class="path-intro" id="path-label">Every case study follows the same six steps, from the problem to the measured outcome.</p>
+      <ol class="path" aria-labelledby="path-label">
+        <li>Problem</li>
+        <li>Audience</li>
+        <li>My role</li>
+        <li>Process</li>
+        <li>Decisions</li>
+        <li>Outcome</li>
+      </ol>
+    </section>
+
+    <!-- ============ CASE STUDIES ============
+         These rows are built from content/projects.js.
+         Edit that file to change titles, summaries and thumbnails. -->
+    <section class="section container" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Case studies</h2>
+      <div class="filters" data-filters role="group" aria-label="Filter case studies by sector"></div>
+      <p class="visually-hidden" role="status" data-filter-status></p>
+      <ul class="projects" data-projects></ul>
+      <noscript>
+        <p>The case study list needs JavaScript. You can open them directly:
+          <a href="work/case-study-1.html">case study 1</a>,
+          <a href="work/case-study-2.html">case study 2</a>,
+          <a href="work/case-study-3.html">case study 3</a>.</p>
+      </noscript>
+    </section>
+
+    <!-- ============ HOW I WORK ============ -->
+    <section class="section section--tint" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">How I work</h2>
+        <!-- EDIT BELOW: one short description per step -->
+        <ol class="steps">
+          <li>
+            <h3>Discover</h3>
+            <p>I start with a needs analysis. Stakeholder workshops, LMS reports and learner feedback show me where the real gap is before I choose a format.</p>
+          </li>
+          <li>
+            <h3>Define</h3>
+            <p>I agree the learning objectives with subject matter experts and stakeholders, then choose the format that fits: a course, a video, a workbook, a job aid or a mix.</p>
+          </li>
+          <li>
+            <h3>Design</h3>
+            <p>I script and storyboard first, then prototype. Subject matter experts review the content, and I run learning experience tests with users before release.</p>
+          </li>
+          <li>
+            <h3>Develop</h3>
+            <p>I build in Articulate 360, video tools and HTML, to WCAG 2.1 AA. Every product goes through peer review.</p>
+          </li>
+          <li>
+            <h3>Evaluate</h3>
+            <p>After launch I use LMS reports, completion rates, survey data and learner feedback to refine the resources.</p>
+          </li>
+        </ol>
+        <!-- STOP EDITING -->
+      </div>
+    </section>
+
+    <!-- ============ ABOUT TEASER ============ -->
+    <section class="section container" aria-labelledby="about-title">
+      <div class="split">
+        <img class="portrait" src="assets/images/tetiana.jpg" alt="Tetiana Khinevych" width="900" height="900">
+        <div>
+          <h2 id="about-title">About me</h2>
+          <!-- EDIT BELOW -->
+          <p>I'm a Learning Experience Designer and Developer in Brisbane, with a background in education, UX and visual design. I take complex frameworks, policies and specialist content and turn them into learning that adults can use on the job. My work is grounded in adult learning principles and the science of learning, and I have designed for schools, a university and a water utility. I care about learning that is accessible, plain and useful.</p>
+          <!-- STOP EDITING -->
+          <div class="button-row">
+            <a class="button button--outline" href="about.html">More about me</a>
+            <a class="button button--outline" href="contact.html">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (the same on every page) -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span data-year>2026</span> Tetiana Khinevych</p>
+      <ul>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="content/projects.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

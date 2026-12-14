@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT: the text shown in the browser tab and in Google results -->
+  <title>[Case study title] | Tetiana Khinevych</title>
+  <meta name="description" content="[Case study description: 1 sentence, max 155 characters. The problem, what you made and the result]">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="../js/display.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+
+<!--
+  HOW THIS PAGE WORKS
+  - Only change text between "EDIT BELOW" and "STOP EDITING" comments.
+  - Anything inside <div class="detail"> is hidden when a visitor picks "Quick read".
+    The "In short" line of each section always shows, so write those first.
+  - To swap a grey box for a real image, replace the whole
+      <div class="placeholder" ...> ... </div>
+    with
+      <img src="../assets/images/your-folder/your-image.jpg" alt="Describe what the image shows">
+  - Tell the story of your thinking, not just the finished product: what you were asked for,
+    what you found, the constraints, why you chose this approach, and how you know it worked.
+    If something was not measured, say so. Never fill a gap with a guess.
+  - If a client can't be named, describe them instead ("a Queensland health service")
+    and blur or recreate any screens that show names or logos.
+-->
+
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER (the same on every page) -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-name" href="../index.html">Tetiana Khinevych</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ TITLE AND SNAPSHOT ============ -->
+    <header class="cs-hero container">
+      <!-- EDIT BELOW -->
+      <h1>[Case study title: 4–8 words naming the problem you solved, not the deliverable, e.g. Reducing expense report errors]</h1>
+      <p class="cs-hero__summary">[One-line summary: max 25 words. The problem, what you did about it and what you know about the result]</p>
+
+      <dl class="snapshot">
+        <div><dt>Sector</dt><dd>[e.g. State government]</dd></div>
+        <div><dt>Audience</dt><dd>[e.g. 1,200 frontline staff]</dd></div>
+        <div><dt>My role</dt><dd>[e.g. Lead learning designer]</dd></div>
+        <div><dt>Timeline</dt><dd>[e.g. 12 weeks, 2025]</dd></div>
+        <div><dt>Tools</dt><dd>[e.g. Storyline, Figma, Canvas]</dd></div>
+      </dl>
+
+      <figure class="media">
+        <div class="placeholder placeholder--wide" role="img" aria-label="Placeholder for hero image: the final deliverable">
+          <span>Hero image: the finished product at its best, e.g. the course home screen on laptop and phone</span>
+        </div>
+        <figcaption>[Caption: 1 sentence saying what the image shows]</figcaption>
+      </figure>
+      <!-- STOP EDITING -->
+
+      <!-- Quick read / Full story switch. Change the minutes to suit your page. -->
+      <div class="read-toggle js-only" role="group" aria-label="Choose how much detail to show" data-read-toggle>
+        <button type="button" data-mode="quick" aria-pressed="false">Quick read <small>2 min</small></button>
+        <button type="button" data-mode="full" aria-pressed="true">Full story <small>8 min</small></button>
+      </div>
+      <p class="visually-hidden" role="status" data-read-status></p>
+    </header>
+
+    <div class="container cs-layout">
+
+      <!-- ============ JOURNEY MAP ============
+           Each link points to a section below by its id.
+           If you remove a section, remove its line here too. -->
+      <nav class="journey" aria-label="Case study journey" data-journey>
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#audience">Audience</a></li>
+          <li><a href="#role">My role</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#decisions">Decisions</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+        </ol>
+      </nav>
+
+      <div class="cs-content">
+
+        <!-- ============ 1. PROBLEM ============ -->
+        <section class="cs-section" id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> [Problem summary: 1–2 sentences. What wasn't working, for whom, and what it was costing the organisation]</p>
+
+          <div class="detail">
+            <p>[Context: 2–3 sentences. The organisation (deidentified if needed), what triggered the project, and what had been tried before]</p>
+            <h3>What I was asked for</h3>
+            <p>[The request: 1–2 sentences. What the stakeholder originally asked for, e.g. a refresher course on the policy]</p>
+            <h3>What I found</h3>
+            <p>[The discovery: 2–3 sentences. What your analysis showed the real performance problem was, and how it differed from the request, e.g. people knew the policy but struggled to apply it to unusual cases]</p>
+            <p>[How you know: 1–2 sentences on your evidence, e.g. error data, interviews, observation. Include a number if you have one]</p>
+            <figure class="media">
+              <div class="placeholder" role="img" aria-label="Placeholder for screenshot: the original training or data showing the problem">
+                <span>Screenshot or chart: the original training, or data that shows the problem</span>
+              </div>
+              <figcaption>[Caption: what this shows and why it mattered]</figcaption>
+            </figure>
+          </div>
+          <!-- STOP EDITING -->
+        </section>
+
+        <!-- ============ 2. AUDIENCE ============ -->
+        <section class="cs-section" id="audience" aria-labelledby="audience-title">
+          <h2 id="audience-title">Audience</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> [Audience summary: 1–2 sentences. Who the learners are, how many, and the one thing about them that shaped the design most]</p>
+
+          <div class="detail">
+            <p>[Research: 2–3 sentences. How you learned about the learners, e.g. interviews, surveys, shadowing, LMS data]</p>
+            <div class="personas">
+              <article class="persona">
+                <h3>[Learner profile 1: name and job, e.g. Sam, new field officer]</h3>
+                <p><strong>Needs:</strong> [1 sentence]</p>
+                <p><strong>Barriers:</strong> [1 sentence, e.g. no desk, shared devices, 10-minute windows]</p>
+              </article>
+              <article class="persona">
+                <h3>[Learner profile 2: name and job]</h3>
+                <p><strong>Needs:</strong> [1 sentence]</p>
+                <p><strong>Barriers:</strong> [1 sentence]</p>
+              </article>
+            </div>
+            <p>[Accessibility and inclusion: 1–2 sentences on needs you designed for, e.g. screen reader users, low literacy, English as an additional language]</p>
+          </div>
+          <!-- STOP EDITING -->
+        </section>
+
+        <!-- ============ 3. MY ROLE ============ -->
+        <section class="cs-section" id="role" aria-labelledby="role-title">
+          <h2 id="role-title">My role</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> [Role summary: 1–2 sentences. Your title on the project and what you were personally responsible for]</p>
+
+          <div class="detail">
+            <p>[Team: 1–2 sentences. Who else was involved, e.g. subject matter experts, a developer, a project sponsor, and how you worked together]</p>
+            <ul>
+              <li>[Responsibility 1: start with a verb, e.g. Led discovery interviews with 14 staff]</li>
+              <li>[Responsibility 2]</li>
+              <li>[Responsibility 3]</li>
+              <li>[Responsibility 4]</li>
+            </ul>
+          </div>
+          <!-- STOP EDITING -->
+        </section>
+
+        <!-- ============ 4. PROCESS ============ -->
+        <section class="cs-section" id="process" aria-labelledby="process-title">
+          <h2 id="process-title">Process</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> [Process summary: 1–2 sentences. The path from first idea to final deliverable, and the model you followed if any, e.g. ADDIE, SAM, action mapping]</p>
+
+          <div class="detail">
+            <h3>Constraints I worked within</h3>
+            <ul>
+              <li>[Constraint 1: max 15 words, e.g. Six weeks from brief to launch]</li>
+              <li>[Constraint 2: e.g. Learners share devices and have 10-minute windows]</li>
+              <li>[Constraint 3: e.g. No budget for video or voiceover]</li>
+            </ul>
+
+            <h3>From idea to final deliverable</h3>
+            <!-- One <li> per stage. Add or remove stages freely. The last one gets the gold dot. -->
+            <ol class="process">
+              <li>
+                <h3>Idea</h3>
+                <p>[2–3 sentences: the first concept and where it came from]</p>
+                <figure class="media">
+                  <div class="placeholder" role="img" aria-label="Placeholder for photo: early sketch or whiteboard notes">
+                    <span>Photo: early sketch, sticky notes or whiteboard</span>
+                  </div>
+                  <figcaption>[Caption]</figcaption>
+                </figure>
+              </li>
+              <li>
+                <h3>Storyboard</h3>
+                <p>[2–3 sentences: how you structured the content and what stakeholders changed]</p>
+                <figure class="media">
+                  <div class="placeholder" role="img" aria-label="Placeholder for image: storyboard or content outline">
+                    <span>Image: storyboard page or content outline</span>
+                  </div>
+                  <figcaption>[Caption]</figcaption>
+                </figure>
+              </li>
+              <li>
+                <h3>Prototype and test</h3>
+                <p>[2–3 sentences: what you built to test, who tested it, and what you learned]</p>
+                <figure class="media">
+                  <div class="placeholder" role="img" aria-label="Placeholder for screenshot: wireframe or prototype">
+                    <span>Screenshot: Figma wireframe or first prototype</span>
+                  </div>
+                  <figcaption>[Caption]</figcaption>
+                </figure>
+              </li>
+              <li>
+                <h3>Final deliverable</h3>
+                <p>[2–3 sentences: what was launched, where it lives and how it was rolled out]</p>
+                <figure class="media">
+                  <div class="placeholder" role="img" aria-label="Placeholder for video: walkthrough of the final product">
+                    <span>Video: 60-second walkthrough of the final product (needs captions and a transcript)</span>
+                  </div>
+                  <figcaption>[Caption]</figcaption>
+                </figure>
+              </li>
+            </ol>
+
+            <!-- ===== INTERACTION: annotated screenshot =====
+                 Numbered markers on your final screen, each explained in the list below.
+                 - Move a marker by changing its left and top (% across and % down the image).
+                 - Marker 1 goes with note-1, marker 2 with note-2, and so on.
+                 - To add a fourth: copy a <button> line and a <li> line, and use note-4 in both.
+                 Delete this whole <figure> if a case study doesn't need it. -->
+            <h3>The final design, explained</h3>
+            <figure class="media annotated" data-annotated>
+              <div class="annotated__image">
+                <div class="placeholder" role="img" aria-label="Placeholder for screenshot: a key screen from the final product">
+                  <span>Screenshot: one key screen from the final product, with room around the parts you want to point at</span>
+                </div>
+                <button type="button" class="annotated__marker" style="left: 18%; top: 28%;" aria-describedby="note-1">1</button>
+                <button type="button" class="annotated__marker" style="left: 62%; top: 22%;" aria-describedby="note-2">2</button>
+                <button type="button" class="annotated__marker" style="left: 78%; top: 76%;" aria-describedby="note-3">3</button>
+              </div>
+              <ol class="annotated__notes">
+                <li id="note-1"><strong>[Element 1: name it, e.g. Progress bar]</strong> [Why it is there: 1 sentence, e.g. testers felt lost without it]</li>
+                <li id="note-2"><strong>[Element 2: name it]</strong> [Why it is there: 1 sentence]</li>
+                <li id="note-3"><strong>[Element 3: name it]</strong> [Why it is there: 1 sentence]</li>
+              </ol>
+              <figcaption>Select a number to highlight its note. [Caption: 1 sentence saying which screen this is]</figcaption>
+            </figure>
+          </div>
+          <!-- STOP EDITING -->
+
+          <!-- ===== INTERACTION: "What would you do?" =====
+               Shows in both Quick read and Full story.
+               Delete this whole <section> if a case study doesn't need it. -->
+          <section class="checkpoint" aria-labelledby="checkpoint-title" data-checkpoint>
+            <h3 id="checkpoint-title">What would you do?</h3>
+            <!-- EDIT BELOW -->
+            <p>[Dilemma: 2–3 sentences describing a real tension you faced, e.g. the experts wanted 40 slides of policy but learners only had 15 minutes]</p>
+
+            <form>
+              <fieldset>
+                <legend>[Question: 1 sentence, e.g. How would you handle it?]</legend>
+                <label class="choice">
+                  <input type="radio" name="checkpoint" value="a">
+                  <span>[Option A: a believable choice, max 20 words]</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="checkpoint" value="b">
+                  <span>[Option B: a believable choice, max 20 words]</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="checkpoint" value="c">
+                  <span>[Option C: a believable choice, max 20 words]</span>
+                </label>
+              </fieldset>
+              <button type="submit" class="button">See what I did</button>
+              <p class="checkpoint__error" role="alert"></p>
+            </form>
+
+            <div class="checkpoint__result" tabindex="-1">
+              <!-- One feedback line per option. data-feedback must match the option's value. -->
+              <p data-feedback="a">[Feedback for A: 1–2 sentences on what this choice would have led to]</p>
+              <p data-feedback="b">[Feedback for B: 1–2 sentences]</p>
+              <p data-feedback="c">[Feedback for C: 1–2 sentences]</p>
+              <h4>What I did</h4>
+              <p>[Your decision: 2–3 sentences. What you chose, why, and what happened as a result]</p>
+            </div>
+            <!-- STOP EDITING -->
+          </section>
+        </section>
+
+        <!-- ============ 5. DESIGN DECISIONS ============ -->
+        <section class="cs-section" id="decisions" aria-labelledby="decisions-title">
+          <h2 id="decisions-title">Design decisions</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> [Decisions summary: 1–2 sentences naming the two or three choices that made the biggest difference]</p>
+
+          <!-- ===== INTERACTION: before / after slider =====
+               "Before" is the left image, "After" is the right image.
+               Use two images of exactly the same size.
+               Delete this whole <figure> if you have nothing to compare. -->
+          <figure class="media">
+            <div class="compare" data-compare>
+              <div class="compare__after">
+                <div class="placeholder" role="img" aria-label="Placeholder for screenshot: the screen after your redesign">
+                  <span>Screenshot: the same screen after your redesign</span>
+                </div>
+              </div>
+              <div class="compare__before">
+                <div class="placeholder" role="img" aria-label="Placeholder for screenshot: the original screen before your redesign">
+                  <span>Screenshot: the original screen</span>
+                </div>
+              </div>
+              <span class="compare__tag compare__tag--before" aria-hidden="true">Before</span>
+              <span class="compare__tag compare__tag--after" aria-hidden="true">After</span>
+              <div class="compare__handle" aria-hidden="true"></div>
+              <label class="visually-hidden" for="compare-1">Compare before and after. Drag, or use the left and right arrow keys.</label>
+              <input class="compare__range" id="compare-1" type="range" min="0" max="100" value="50">
+            </div>
+            <figcaption>Drag the handle to compare. [Caption: 1 sentence on the biggest change and why you made it]</figcaption>
+          </figure>
+
+          <div class="detail">
+            <h3>Was a course the right solution?</h3>
+            <p>[2–3 sentences. What you considered instead of, or alongside, training, e.g. a job aid, a checklist, a process fix, and why you landed where you did]</p>
+
+            <!-- One <article class="decision"> per decision. Two to four is plenty. -->
+            <article class="decision">
+              <h3>[Decision 1: name it in 3–6 words, e.g. Scenarios instead of slides]</h3>
+              <dl>
+                <dt>Options I considered</dt>
+                <dd>[1–2 sentences]</dd>
+                <dt>Why I chose this</dt>
+                <dd>[1–2 sentences linking to a learning principle or a learner need, e.g. reducing cognitive load]</dd>
+                <dt>Evidence</dt>
+                <dd>[1 sentence: test result, feedback or research that backed it]</dd>
+              </dl>
+            </article>
+            <article class="decision">
+              <h3>[Decision 2: name it in 3–6 words]</h3>
+              <dl>
+                <dt>Options I considered</dt>
+                <dd>[1–2 sentences]</dd>
+                <dt>Why I chose this</dt>
+                <dd>[1–2 sentences]</dd>
+                <dt>Evidence</dt>
+                <dd>[1 sentence]</dd>
+              </dl>
+            </article>
+          </div>
+
+          <!-- ===== INTERACTION: try a sample activity =====
+               A small piece of real learning for visitors to try. Shows in Quick read and Full story.
+               - Write the items in a MIXED-UP order.
+               - data-order is each item's CORRECT position (1 = first).
+               - The Move up and Move down buttons are added automatically.
+               - Add or remove <li> lines freely. Three to five items works best.
+               Delete this whole <section> if a case study doesn't need it.
+               Would you rather embed a real H5P or Rise sample? Replace the section with:
+               <iframe src="YOUR-LINK" title="Sample activity: say what it is" width="100%" height="480"></iframe> -->
+          <section class="activity" aria-labelledby="activity-title" data-sort-activity>
+            <h3 id="activity-title">Try it yourself</h3>
+            <p>[Set-up: 1–2 sentences. Say this is a sample from the real course and what to do, e.g. Put the steps for reporting a hazard in the right order]</p>
+            <ol class="activity__list">
+              <li data-order="3">[Item that belongs THIRD, max 12 words]</li>
+              <li data-order="1">[Item that belongs FIRST, max 12 words]</li>
+              <li data-order="4">[Item that belongs FOURTH, max 12 words]</li>
+              <li data-order="2">[Item that belongs SECOND, max 12 words]</li>
+            </ol>
+            <button type="button" class="button js-only" data-check>Check my order</button>
+            <p class="activity__status" role="status"></p>
+            <p hidden data-message="success">[Success feedback: 1–2 sentences. Confirm it is right and say why the order matters]</p>
+            <p hidden data-message="retry">[Try-again hint: 1 sentence that nudges without giving the answer]</p>
+            <p class="activity__why">[Why I designed it this way: 1–2 sentences linking the activity to a learning principle, e.g. retrieval practice]</p>
+          </section>
+          <!-- STOP EDITING -->
+        </section>
+
+        <!-- ============ 6. OUTCOME ============ -->
+        <section class="cs-section" id="outcome" aria-labelledby="outcome-title">
+          <h2 id="outcome-title">Outcome</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> [Outcome: 1–2 sentences. What you know happened, with numbers only if they were measured. If results are not available yet, say so and name what you set up to track]</p>
+
+          <!-- Measured results only. Delete this whole <ul> if nothing was measured. -->
+          <ul class="stats">
+            <li><strong>[00%]</strong> [What the number measures, max 8 words]</li>
+            <li><strong>[00]</strong> [What the number measures, max 8 words]</li>
+            <li><strong>[0.0]</strong> [What the number measures, max 8 words]</li>
+          </ul>
+
+          <div class="detail">
+            <h3>How I evaluated it</h3>
+            <p>[2–3 sentences. What you measured, or proposed to measure, and when, e.g. first-pass approval rates, recurring error types, learner feedback]</p>
+            <h3>What I know and what I don't</h3>
+            <p>[The limits of your evidence: 1–3 sentences. What data you had, what you could not access, and what you would measure with more time. It is fine to say post-launch data was not yet available]</p>
+            <!-- Real quotes only. Delete the <blockquote> if you don't have one. -->
+            <blockquote class="quote">
+              <p>[Testimonial: 1–2 sentences from a stakeholder or learner]</p>
+              <footer>[Role and organisation type, e.g. Program Manager, state government agency]</footer>
+            </blockquote>
+            <h3>What I'd do next</h3>
+            <p>[Reflection: 2–3 sentences. What you learned and what you would change or add with more time]</p>
+          </div>
+          <!-- STOP EDITING -->
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Previous / next links: built automatically from content/projects.js -->
+    <nav class="pager container" aria-label="More case studies" data-pager></nav>
+
+  </main>
+
+  <!-- FOOTER (the same on every page) -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span data-year>2026</span> Tetiana Khinevych</p>
+      <ul>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../accessibility.html">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../content/projects.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/interactions.js"></script>
+</body>
+</html>

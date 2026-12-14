@@ -1,0 +1,744 @@
+/* =========================================================
+   COMPONENTS — the reusable pieces: buttons, tags,
+   placeholder boxes, the journey map, the checkpoint, etc.
+   Each block starts with a comment naming the piece.
+   ========================================================= */
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-sketch);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--color-accent-dark); border-color: var(--color-accent-dark); color: var(--color-on-accent); }
+.button--outline { background: transparent; color: var(--color-accent); }
+.button--outline:hover { background: var(--color-accent-tint); color: var(--color-accent-dark); }
+.button-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
+.button small { font-weight: 400; }
+
+/* ---------- Tags (tools, skills) ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.tags li {
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radius-sketch);
+  background: var(--color-accent-tint);
+  font-size: var(--text-sm);
+}
+.section--tint .tags li { background: var(--color-surface); }
+
+/* ---------- Grey placeholder boxes for images and video ----------
+   Swap one for a real image by replacing the whole <div class="placeholder">
+   with:  <img src="../assets/images/..." alt="Describe the image">        */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-sm);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-placeholder);
+  color: var(--color-placeholder-ink);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.placeholder--portrait { aspect-ratio: 4 / 5; }
+.placeholder--square { aspect-ratio: 1; }
+.placeholder--wide { aspect-ratio: 21 / 9; }
+
+.media { margin: var(--space-md) 0; }
+.media img { width: 100%; border-radius: var(--radius); }
+.media figcaption { margin-top: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); }
+
+/* ---------- Home: hero ---------- */
+.hero { padding-block: var(--space-xl) var(--space-lg); }
+.hero__role { font-size: var(--text-lg); color: var(--color-muted); margin-bottom: var(--space-sm); }
+.hero h1 { max-width: 18ch; }
+.hero__lead { font-size: var(--text-lg); max-width: 36rem; }
+
+/* ---------- Home: the path (the six stages every case study follows) ---------- */
+.path-intro { margin-top: var(--space-xl); color: var(--color-muted); }
+.path {
+  position: relative;
+  list-style: none;
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  --dot: 1.1rem;
+}
+.path li {
+  position: relative;
+  padding: 0 0 1.1rem 2rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  line-height: 1.1;
+  animation: path-pop 0.45s both;
+  animation-delay: calc(var(--i) * 0.22s);
+}
+.path li:nth-child(1) { --i: 0; } .path li:nth-child(2) { --i: 1; }
+.path li:nth-child(3) { --i: 2; } .path li:nth-child(4) { --i: 3; }
+.path li:nth-child(5) { --i: 4; } .path li:nth-child(6) { --i: 5; }
+.path li::before {            /* the dot */
+  content: "";
+  position: absolute;
+  left: 0; top: 0.1em;
+  width: var(--dot); height: var(--dot);
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.path li:last-child { padding-bottom: 0; }
+.path li:last-child::before { background: var(--color-highlight); box-shadow: 0 0 0 3px var(--color-ink); }
+.path::before {               /* the line that draws itself */
+  content: "";
+  position: absolute;
+  left: calc(var(--dot) / 2 - 1px);
+  top: 0.5rem; bottom: 0.6rem;
+  width: 2px;
+  background: var(--color-accent);
+  transform-origin: top left;
+  animation: path-draw-y 1.4s ease-out both;
+}
+@media (min-width: 44rem) {
+  .path { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .path li { padding: 1.9rem 0.5rem 0 0; }
+  .path li::before { top: 0; }
+  .path::before {
+    left: 0; right: calc(100% / 6); top: calc(var(--dot) / 2 - 1px); bottom: auto;
+    width: auto; height: 2px;
+    animation-name: path-draw-x;
+  }
+}
+@keyframes path-draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes path-draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes path-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Home: filter buttons ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: var(--space-md); }
+.filters button {
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-sketch);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.filters button:hover { background: var(--color-accent-tint); }
+.filters button[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-bg); }
+
+/* ---------- Home: case study rows ---------- */
+.projects { list-style: none; margin: 0; padding: 0; }
+.project {
+  position: relative;
+  display: grid;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--color-line);
+}
+.project__sector { color: var(--color-muted); margin-bottom: var(--space-xs); }
+.project h3 { font-size: var(--text-2xl); }
+.project h3 a { color: var(--color-ink); text-decoration-thickness: 2px; text-decoration-color: var(--color-accent); }
+.project h3 a::after { content: ""; position: absolute; inset: 0; }   /* whole row is clickable */
+.project:hover h3 a { color: var(--color-accent-dark); }
+.project__result { padding-left: var(--space-sm); border-left: 4px solid var(--color-highlight); }
+@media (min-width: 52rem) {
+  .project { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: center; }
+}
+
+/* ---------- Home: how I work ---------- */
+.steps { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; gap: var(--space-md); counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps h3 { font-size: var(--text-lg); margin-bottom: 0.35rem; }
+.steps h3::before { content: counter(step) ". "; color: var(--color-accent); }
+.steps p { font-size: var(--text-sm); margin: 0; }
+@media (min-width: 52rem) { .steps { grid-template-columns: repeat(5, 1fr); } }
+
+/* ---------- Case study: hero and snapshot ---------- */
+.cs-hero { padding-block: var(--space-xl) var(--space-lg); }
+.cs-hero h1 { max-width: 20ch; }
+.cs-hero__summary { font-size: var(--text-lg); color: var(--color-muted); }
+.snapshot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: var(--space-sm) var(--space-md);
+  margin: var(--space-lg) 0;
+  padding-block: var(--space-md);
+  border-block: 1px solid var(--color-line);
+}
+.snapshot dt { color: var(--color-muted); font-size: var(--text-sm); }
+.snapshot dd { margin: 0; font-weight: 700; }
+
+/* ---------- Case study: Quick read / Full story switch ---------- */
+.read-toggle {
+  display: inline-flex;
+  margin-top: var(--space-md);
+  padding: 4px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sketch);
+  background: var(--color-surface);
+}
+.read-toggle button {
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: var(--radius-sketch);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.read-toggle button small { color: var(--color-muted); }
+.read-toggle button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-bg); font-weight: 700; }
+.read-toggle button[aria-pressed="true"] small { color: var(--color-bg); font-weight: 400; }
+
+/* In "quick read" mode, anything with class="detail" is hidden. */
+html[data-read-mode="quick"] .detail:not(.is-open) { display: none; }
+/* The "Read the full story" button under each section: only shown in quick read mode. */
+.read-more { display: none; margin-block: var(--space-sm); }
+html[data-read-mode="quick"] .read-more { display: block; }
+
+/* ---------- Case study: journey map ----------
+   Phones: a row of pills that sticks to the top.
+   Desktop: a numbered vertical path that sticks to the side. */
+.journey {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+}
+.journey ol {
+  position: relative;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  counter-reset: step;
+}
+.journey li { flex: none; counter-increment: step; }
+.journey a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem 0.4rem 0.4rem;
+  border-radius: var(--radius-sketch);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.journey a:focus-visible { outline-offset: -3px; border-radius: var(--radius-sketch); }
+.journey a:hover { background: var(--color-accent-tint); }
+.journey a::before {                      /* the numbered circle */
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.7rem; height: 1.7rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-bg);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.journey li.is-done a::before { content: "\2713"; background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+.journey a[aria-current] { background: var(--color-accent-tint); font-weight: 700; }
+.journey a[aria-current]::before { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-bg); }
+
+@media (min-width: 60rem) {
+  .journey { top: 2rem; border: 0; background: none; }
+  .journey ol { flex-direction: column; gap: 0; overflow: visible; padding: 0; }
+  .journey li { position: relative; padding-bottom: 1.1rem; }
+  .journey li:not(:last-child)::after {   /* the line joining the circles */
+    content: "";
+    position: absolute;
+    left: calc(0.4rem + 0.85rem - 1px);
+    top: 2.5rem; bottom: 0;
+    width: 2px;
+    background: var(--color-line);
+  }
+  .journey li.is-done:not(:last-child)::after { background: var(--color-accent); }
+  .journey a { font-size: var(--text-base); white-space: normal; }
+}
+
+/* ---------- Case study: the six sections ---------- */
+.cs-content { counter-reset: section; }
+.cs-section {
+  counter-increment: section;
+  padding-block: var(--space-lg);
+  scroll-margin-top: 4.5rem;              /* so the sticky bar never covers a heading */
+}
+.cs-section + .cs-section { border-top: 1px solid var(--color-line); }
+.cs-section:first-child { padding-top: 0; }
+.cs-section > h2::before {
+  content: counter(section);
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+}
+@media (min-width: 60rem) { .cs-section { scroll-margin-top: 2rem; } }
+
+.in-short { font-size: var(--text-lg); }
+.detail > h3 { margin-top: var(--space-lg); }
+
+/* Learner profiles */
+.personas { display: grid; gap: var(--space-md); margin-block: var(--space-md); }
+.persona { padding: var(--space-md); border-radius: var(--radius); background: var(--color-surface); border: 1px solid var(--color-line); }
+.persona h3 { font-size: var(--text-lg); }
+.persona p:last-child { margin-bottom: 0; }
+@media (min-width: 40rem) { .personas { grid-template-columns: 1fr 1fr; } }
+
+/* Side-by-side example: two images next to each other, stacked on a phone */
+.pair { display: grid; gap: var(--space-md); margin-block: var(--space-md); }
+.pair .media { margin: 0; }
+@media (min-width: 40rem) { .pair { grid-template-columns: 1fr 1fr; } }
+
+/* Process: idea to final deliverable, as a vertical path */
+.process { list-style: none; margin: var(--space-md) 0 0; padding: 0; }
+.process > li { position: relative; padding: 0 0 var(--space-lg) 2.25rem; }
+.process > li::before {
+  content: "";
+  position: absolute; left: 0; top: 0.3rem;
+  width: 1rem; height: 1rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.process > li::after {
+  content: "";
+  position: absolute; left: calc(0.5rem - 1px); top: 1.5rem; bottom: 0;
+  width: 2px;
+  background: var(--color-line);
+}
+.process > li:last-child { padding-bottom: 0; }
+.process > li:last-child::before { background: var(--color-highlight); box-shadow: 0 0 0 3px var(--color-ink); }
+.process > li:last-child::after { display: none; }
+.process h3 { font-size: var(--text-lg); font-family: var(--font-body); font-weight: 700; letter-spacing: 0; margin-bottom: 0.35rem; }
+
+/* Design decisions */
+.decision { margin-top: var(--space-md); padding: var(--space-md); border-left: 4px solid var(--color-accent); background: var(--color-surface); border-radius: 0 var(--radius) var(--radius) 0; }
+.decision h3 { font-size: var(--text-lg); }
+.decision dl { margin: 0; }
+.decision dt { margin-top: var(--space-sm); font-weight: 700; }
+.decision dd { margin: 0; }
+
+/* Outcome numbers and quote */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-md); margin: var(--space-md) 0; padding: 0; list-style: none; }
+.stats strong { display: block; font-family: var(--font-heading); font-size: var(--text-3xl); font-weight: var(--heading-weight); line-height: 1.15; color: var(--color-ink); }
+.quote { margin: var(--space-lg) 0; padding-left: var(--space-md); border-left: 4px solid var(--color-highlight); }
+.quote p { font-family: var(--font-heading); font-size: var(--text-xl); line-height: 1.3; }
+.quote footer { color: var(--color-muted); }
+
+/* ---------- Case study: "What would you do?" checkpoint ----------
+   Styled as a yellow sticky note. */
+.checkpoint {
+  margin-block: var(--space-lg);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sketch);
+  background: var(--color-highlight);
+  color: var(--color-ink);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+.checkpoint h3 { font-size: var(--text-2xl); }
+.checkpoint fieldset { margin: var(--space-md) 0 0; padding: 0; border: 0; }
+.checkpoint legend { padding: 0; margin-bottom: var(--space-sm); font-weight: 700; }
+.choice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.7rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sketch);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.choice:hover { border-color: var(--color-accent); }
+.choice:has(input:checked) { border-color: var(--color-accent); box-shadow: 3px 3px 0 var(--color-accent); font-weight: 700; }
+.choice input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.2rem 0 0; accent-color: var(--color-accent); }
+.checkpoint .button { margin-top: var(--space-sm); background: var(--color-ink); border-color: var(--color-ink); color: var(--color-bg); box-shadow: none; }
+.checkpoint .button:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); transform: none; }
+.checkpoint__error { margin: var(--space-sm) 0 0; font-weight: 700; color: var(--color-error); }
+.checkpoint__result { margin-top: var(--space-md); padding-top: var(--space-md); border-top: 2px dashed var(--color-ink); }
+.checkpoint__result:focus { outline: none; }
+.checkpoint__result h4 { margin-top: var(--space-md); }
+.checkpoint__result p:last-child { margin-bottom: 0; }
+/* With JavaScript on, the answer stays hidden until the reader chooses. */
+.js .checkpoint__result:not(.is-visible) { display: none; }
+
+/* ---------- Case study: before / after slider ---------- */
+.compare {
+  --pos: 50%;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.compare:focus-within { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.compare__before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+.compare__before > *, .compare__before img { width: 100%; height: 100%; object-fit: cover; }
+.compare .placeholder { border-radius: 0; }
+.compare__before .placeholder { justify-content: flex-start; background: var(--color-placeholder-alt); }
+.compare__after .placeholder { justify-content: flex-end; }
+.compare .placeholder span { max-width: 38%; }
+.compare__tag {
+  position: absolute;
+  top: 0.75rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: var(--radius-sketch);
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font-size: var(--text-sm);
+  pointer-events: none;
+}
+.compare__tag--before { left: 0.75rem; }
+.compare__tag--after { right: 0.75rem; }
+.compare__handle {                        /* the vertical line and round grip */
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--pos);
+  width: 4px;
+  margin-left: -2px;
+  background: var(--color-ink);
+  pointer-events: none;
+}
+.compare__handle::after {
+  content: "\2194";                       /* left-right arrow */
+  position: absolute;
+  top: 50%; left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem; height: 2.75rem;
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--color-bg);
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font-size: 1.25rem;
+}
+.compare__range {                         /* the real, invisible slider on top */
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+/* ---------- Case study: previous / next links ---------- */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-line);
+}
+.pager a { display: block; max-width: 24rem; font-family: var(--font-heading); font-size: var(--text-xl); line-height: 1.2; }
+.pager span { display: block; margin-bottom: 0.25rem; color: var(--color-muted); font-family: var(--font-body); font-size: var(--text-sm); }
+.pager__next { text-align: right; margin-left: auto; }
+
+/* ---------- About and Contact ---------- */
+.principles { display: grid; gap: var(--space-md); list-style: none; margin: var(--space-md) 0 0; padding: 0; }
+.principles h3 { font-size: var(--text-lg); margin-bottom: 0.35rem; }
+@media (min-width: 44rem) { .principles { grid-template-columns: 1fr 1fr; gap: var(--space-lg); } }
+
+.toolkit { margin: var(--space-md) 0 0; }
+.toolkit dt { margin-top: var(--space-md); margin-bottom: var(--space-xs); font-weight: 700; }
+.toolkit dd { margin: 0; }
+
+.contact-list { list-style: none; margin: var(--space-md) 0; padding: 0; }
+.contact-list li { padding-block: var(--space-sm); border-top: 1px solid var(--color-line); }
+.contact-list span { display: block; color: var(--color-muted); font-size: var(--text-sm); }
+.contact-list a { font-family: var(--font-heading); font-size: var(--text-xl); overflow-wrap: anywhere; }
+
+.prose h2 { margin-top: var(--space-lg); font-size: var(--text-xl); }
+.prose li { max-width: var(--width-text); margin-bottom: 0.4rem; }
+
+/* =========================================================
+   SKETCHBOOK DETAILS — the touches that make the site feel
+   like a designer's notebook. Delete this whole block to get
+   a plainer version of the same layout.
+   ========================================================= */
+
+/* Buttons: an outline drawn by hand, with a hard marker shadow */
+.button { border-color: var(--color-ink); box-shadow: var(--shadow-sketch); transition: transform 0.12s, box-shadow 0.12s; }
+.button:hover { border-color: var(--color-ink); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-ink); }
+.button--outline { background: var(--color-surface); color: var(--color-ink); }
+.button--outline:hover { background: var(--color-accent-tint); color: var(--color-ink); }
+.tags li { border: 1.5px solid var(--color-ink); }
+
+/* Handwritten notes: short labels and captions only, never long text */
+.hero__role,
+.path-intro,
+.project__sector,
+.media figcaption,
+.placeholder span {
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  line-height: 1.2;
+}
+.hero__role { color: var(--color-accent); font-weight: 700; }
+.compare .placeholder span { font-size: 1.2rem; }
+.cs-section > h2::before {
+  content: "Step " counter(section);
+  font-family: var(--font-hand);
+  font-size: 1.75rem;
+  letter-spacing: 0;
+}
+
+/* Yellow highlighter behind the things a skim-reader must not miss */
+.in-short strong,
+.project__result,
+.stats strong,
+.decision h3 {
+  background: linear-gradient(transparent var(--highlight-start), var(--color-highlight) var(--highlight-start));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.project__result { display: inline; padding: 0 0.15em; border-left: 0; font-weight: 700; }
+.project .tags { margin-top: var(--space-sm); }
+.stats strong { width: fit-content; padding-inline: 0.1em; }
+.decision h3 { display: inline; }
+.decision dl { margin-top: var(--space-xs); }
+
+/* Images look taped into the notebook, slightly crooked */
+.media { position: relative; }
+.media::before {                           /* the strip of tape */
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -0.8rem; left: 50%;
+  width: 6.5rem; height: 1.7rem;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(255, 225, 77, 0.85);
+  border: 1px solid rgba(31, 30, 28, 0.2);
+}
+.media:has(.compare)::before { display: none; }
+.media > .placeholder, .media > img { transform: rotate(-0.6deg); }
+.project:nth-child(even) .media > .placeholder,
+.project:nth-child(even) .media > img,
+.process > li:nth-child(even) .media > .placeholder,
+.process > li:nth-child(even) .media > img { transform: rotate(0.6deg); }
+.placeholder--portrait { transform: rotate(1deg); }
+/* Your photo on the Home and About pages: taped in slightly crooked, like the other images */
+.portrait { display: block; width: 100%; max-width: 24rem; height: auto; border: 2px solid var(--color-ink); border-radius: var(--radius); transform: rotate(1deg); }
+.media img, .compare { border: 2px solid var(--color-ink); }
+
+/* Paths: open circles joined by a dashed pencil line */
+.path li::before,
+.process > li::before { background: var(--color-bg); border: 2.5px solid var(--color-ink); }
+.path li:last-child::before,
+.process > li:last-child::before { background: var(--color-highlight); box-shadow: none; }
+.path::before,
+.process > li::after { background: repeating-linear-gradient(180deg, var(--color-ink) 0 7px, transparent 7px 13px); }
+@media (min-width: 44rem) {
+  .path::before { background: repeating-linear-gradient(90deg, var(--color-ink) 0 7px, transparent 7px 13px); }
+}
+
+/* Cards: hand-drawn outlines instead of soft boxes */
+.persona,
+.decision {
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sketch);
+}
+.site-nav a[aria-current="page"] { border-bottom-color: var(--color-highlight); box-shadow: 0 3px 0 var(--color-ink); }
+
+/* Text sitting on yellow highlighter is always dark, in light and dark mode */
+.in-short strong, .project__result, .stats strong, .decision h3 { color: var(--color-on-highlight); }
+.checkpoint :focus-visible { outline-color: var(--color-on-highlight); }
+
+/* =========================================================
+   DISPLAY SETTINGS PANEL — the button in the header and the
+   panel it opens. Built by js/display.js.
+   ========================================================= */
+.site-header { position: relative; z-index: 20; }
+.site-header__inner { position: relative; }
+.display__toggle {
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sketch);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.display__toggle:hover,
+.display__toggle[aria-expanded="true"] { background: var(--color-accent-tint); }
+.display__panel {
+  position: absolute;
+  top: 100%;
+  right: clamp(1.25rem, 5vw, 3rem);
+  width: min(22rem, calc(100% - 2.5rem));
+  padding: var(--space-md);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+.display__panel fieldset { margin: 0 0 var(--space-sm); padding: 0; border: 0; }
+.display__panel legend { padding: 0; margin-bottom: 0.4rem; font-weight: 700; }
+.display__options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.display__options label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.display__options label:has(input:checked) { border-color: var(--color-ink); background: var(--color-accent-tint); font-weight: 700; }
+.display__options input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--color-accent); }
+.display__close { margin-top: var(--space-xs); padding: 0; border: 0; background: none; color: var(--color-accent); font: inherit; font-size: var(--text-sm); text-decoration: underline; cursor: pointer; }
+
+/* =========================================================
+   ANNOTATED SCREENSHOT — numbered markers on an image, each
+   matched to a note in the list underneath.
+   ========================================================= */
+.annotated__image { position: relative; }
+.annotated__marker {
+  position: absolute;                      /* left and top are set on each button in the HTML */
+  z-index: 2;
+  width: 2.75rem; height: 2.75rem;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: 2px 2px 0 var(--color-ink);
+  font: 700 1.1rem var(--font-body);
+  cursor: pointer;
+}
+.annotated__marker:hover,
+.annotated__marker[aria-pressed="true"] { background: var(--color-highlight); color: var(--color-on-highlight); }
+.annotated__notes { list-style: none; counter-reset: note; margin: var(--space-md) 0 0; padding: 0; }
+.annotated__notes li {
+  counter-increment: note;
+  position: relative;
+  max-width: var(--width-text);
+  margin-bottom: 0.25rem;
+  padding: 0.6rem 0.75rem 0.6rem 3.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+}
+.annotated__notes li::before {             /* the matching number */
+  content: counter(note);
+  position: absolute;
+  left: 0.6rem; top: 0.55rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem; height: 1.9rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.annotated__notes li.is-active { border-color: var(--color-ink); background: var(--color-accent-tint); }
+.annotated__notes li.is-active::before { background: var(--color-highlight); color: var(--color-on-highlight); }
+
+/* =========================================================
+   TRY-IT ACTIVITY — put the items in the right order.
+   ========================================================= */
+.activity {
+  margin-top: var(--space-lg);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sketch);
+  background: var(--color-surface);
+  box-shadow: 6px 6px 0 var(--color-accent);
+}
+.activity h3 { font-size: var(--text-2xl); }
+.activity__list { margin: var(--space-md) 0; padding-left: 1.75rem; font-weight: 700; }
+.activity__list li { margin-bottom: 0.6rem; padding-left: 0.25rem; }
+.activity__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  font-weight: 400;
+}
+.activity__text { flex: 1 1 12rem; }
+.activity__mark { font-size: var(--text-sm); font-weight: 700; white-space: nowrap; }
+.activity__buttons { display: flex; gap: 0.35rem; margin-left: auto; }
+.activity__buttons button {
+  width: 2.75rem; height: 2.75rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: 700 1.2rem var(--font-body);
+  cursor: pointer;
+}
+.activity__buttons button:hover { background: var(--color-accent-tint); border-color: var(--color-ink); }
+.activity__list li.is-right .activity__row { border-left-width: 8px; }
+.activity__list li.is-wrong .activity__row { border-style: dashed; }
+.activity__list li.just-moved .activity__row { animation: activity-flash 0.7s; }
+@keyframes activity-flash { from { background: var(--color-highlight); } }
+.activity__status { min-height: 1.6em; margin-top: var(--space-sm); font-weight: 700; }
+.activity__why { margin: 0; padding-top: var(--space-sm); border-top: 2px dashed var(--color-line); color: var(--color-muted); }
+
+/* ---------- Case study: step-by-step walk ---------- */
+.walk__steps { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; gap: var(--space-lg); }
+.walk__steps h4 { margin: 0 0 var(--space-xs); }
+.walk__steps .media { margin-block: var(--space-sm); }
+/* With JavaScript, steps are numbered by the "Step 2 of 5" message instead of the list. */
+.walk__nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-md); }
+.walk__nav p { margin: 0; font-weight: 700; flex: 1 1 12rem; text-align: center; }
+.walk__nav .button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- My path (About page, beside "My story") ----------
+   A numbered list drawn as a dashed pencil line with a dot at each stop.
+   Nothing moves, so it needs no reduced-motion rule. */
+.story { display: grid; gap: var(--space-lg); }
+.story__text > :first-child { margin-top: 0; }
+@media (min-width: 60rem) {
+  .story { grid-template-columns: minmax(0, var(--width-text)) minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+}
+.story-path__title { font-size: var(--text-lg); margin: 0 0 var(--space-sm); }
+.story-path__stops {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.75rem;
+  border-left: 2px dashed var(--color-border-strong);
+  display: grid;
+  gap: var(--space-md);
+}
+.story-path__stops li { position: relative; font-size: var(--text-sm); color: var(--color-muted); transform: rotate(-0.5deg); }
+.story-path__stops li:nth-child(even) { transform: rotate(0.5deg); }
+.story-path__stops li::before {                 /* the dot on the line */
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 1px);
+  top: 0.55rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  transform: translateX(-50%);
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+.story-path__stops li:last-child::before { background: var(--color-highlight); }
+.story-path__label { display: block; font-family: var(--font-hand); font-size: var(--text-hand); line-height: 1.1; color: var(--color-accent); }
+.story > * { margin-top: 0; }

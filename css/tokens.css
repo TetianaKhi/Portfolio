@@ -1,0 +1,97 @@
+/* =========================================================
+   TOKENS — the "look" of the whole site lives here.
+   STYLE: SKETCHBOOK (version 2). The earlier Jacaranda style
+   is saved in _versions/v1-jacaranda.
+   Change a value once and it updates on every page.
+   If you change a colour, re-check its contrast at
+   https://webaim.org/resources/contrastchecker/
+   (body text needs 4.5:1 or higher for WCAG AA).
+   ========================================================= */
+
+:root {
+  /* --- Colours (Sketchbook palette) --- */
+  --color-bg: #FBFAF6;             /* notebook paper */
+  --color-dot: #D9D4C7;            /* the dot grid printed on the paper */
+  --color-surface: #FFFFFF;        /* cards that sit on the paper */
+  --color-ink: #1F1E1C;            /* pencil graphite: main text */
+  --color-muted: #4D4A44;          /* softer pencil: secondary text */
+  --color-accent: #1D3FA8;         /* ballpoint blue: links, buttons */
+  --color-accent-dark: #142C78;    /* hover state for the accent */
+  --color-accent-tint: #FFF6BF;    /* pale highlighter wash */
+  --color-line: #CFC9BA;           /* decorative dividing lines */
+  --color-border-strong: #55524B;  /* borders of things you can click */
+  --color-placeholder: #E9E5DA;    /* grey placeholder boxes */
+  --color-placeholder-ink: #33312D;
+  --color-highlight: #FFE14D;      /* yellow highlighter */
+  --color-error: #8A1C1C;          /* red pen, for error messages */
+  --color-on-accent: #FFFFFF;      /* text on top of the accent colour */
+  --color-on-highlight: #1F1E1C;   /* text on top of yellow highlighter */
+  --color-placeholder-alt: #D6D1C4;/* the darker "before" box in the slider */
+  --highlight-start: 45%;          /* how far down a line the highlighter starts */
+
+  /* --- Fonts --- */
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-heading: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;   /* handwritten notes: captions and labels only */
+  --heading-weight: 700;
+
+  /* --- Text sizes (clamp = grows smoothly from phone to desktop) --- */
+  --text-sm: 0.9375rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.3125rem;
+  --text-xl: clamp(1.45rem, 1.2rem + 1vw, 1.875rem);
+  --text-2xl: clamp(1.9rem, 1.4rem + 2.2vw, 2.75rem);
+  --text-3xl: clamp(2.3rem, 1.5rem + 4vw, 4.25rem);
+  --text-hand: 1.5rem;             /* handwriting runs small, so it is set larger */
+
+  /* --- Spacing --- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6.5rem;
+
+  /* --- Shapes and widths --- */
+  --radius: 4px;
+  --radius-sm: 4px;
+  /* an uneven outline that looks drawn by hand */
+  --radius-sketch: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --shadow-sketch: 3px 3px 0 var(--color-ink);   /* a hard "marker" shadow */
+  --width-page: 72rem;   /* widest the page content gets */
+  --width-text: 42rem;   /* comfortable line length for reading */
+}
+
+/* =========================================================
+   DARK MODE — used when a visitor picks "Dark" in the
+   Display settings. Same notebook, lights off.
+   ========================================================= */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #1B1A18;
+  --color-dot: #36332E;
+  --color-surface: #27251F;
+  --color-ink: #F3F0E8;
+  --color-muted: #CBC6BA;
+  --color-accent: #9DB4FF;
+  --color-accent-dark: #C3D1FF;
+  --color-accent-tint: #3A3520;
+  --color-line: #47443C;
+  --color-border-strong: #A39E92;
+  --color-placeholder: #302E28;
+  --color-placeholder-ink: #E6E2D8;
+  --color-placeholder-alt: #3D3A33;
+  --color-on-accent: #14130F;
+  --highlight-start: 0%;           /* full-height highlighter so dark text stays readable on it */
+}
+
+/* The yellow sticky note keeps its daylight colours in dark mode. */
+html[data-theme="dark"] .checkpoint {
+  color-scheme: light;
+  --color-bg: #FBFAF6;
+  --color-surface: #FFFFFF;
+  --color-ink: #1F1E1C;
+  --color-accent: #1D3FA8;
+  --color-accent-dark: #142C78;
+  --color-on-accent: #FFFFFF;
+}

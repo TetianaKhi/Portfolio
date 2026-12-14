@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT: the text shown in the browser tab and in Google results -->
+  <title>Connecting three complex frameworks in one tool | Tetiana Khinevych</title>
+  <meta name="description" content="Teachers work with three complex frameworks: twelve High-impact Practices, the Model of Pedagogy and the science of learning. I designed and built an interactive tool that shows how all three connect, with no hierarchy.">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="../js/display.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+
+<!--
+  HOW THIS PAGE WORKS
+  - Only change text between "EDIT BELOW" and "STOP EDITING" comments.
+  - Anything inside <div class="detail"> is hidden when a visitor picks "Quick read".
+    The "In short" line of each section always shows, so write those first.
+  - To swap a grey box for a real image, replace the whole
+      <div class="placeholder" ...> ... </div>
+    with
+      <img src="../assets/images/your-folder/your-image.jpg" alt="Describe what the image shows">
+  - Tell the story of your thinking, not just the finished product: what you were asked for,
+    what you found, the constraints, why you chose this approach, and how you know it worked.
+    If something was not measured, say so. Never fill a gap with a guess.
+  - If a client can't be named, describe them instead ("a Queensland health service")
+    and blur or recreate any screens that show names or logos.
+-->
+
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER (the same on every page) -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-name" href="../index.html">Tetiana Khinevych</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ TITLE AND SNAPSHOT ============ -->
+    <header class="cs-hero container">
+      <!-- EDIT BELOW -->
+      <h1>Connecting three complex frameworks in one tool</h1>
+      <p class="cs-hero__summary">Teachers work with three complex frameworks: twelve High-impact Practices, the Model of Pedagogy and the science of learning. I designed and built an interactive tool for Brisbane Catholic Education that shows how all three connect, with no hierarchy.</p>
+
+      <dl class="snapshot">
+        <div><dt>Sector</dt><dd>School education (Brisbane Catholic Education)</dd></div>
+        <div><dt>Audience</dt><dd>Teachers, school leaders and education advisers</dd></div>
+        <div><dt>My role</dt><dd>Learning designer and developer</dd></div>
+        <div><dt>Tools</dt><dd>HTML and CSS, Claude Code, Illustrator (icons), SharePoint</dd></div>
+      </dl>
+
+      <figure class="media">
+        <img src="../assets/images/case-study-2/hero.png" alt="The High-impact Practices: Interconnections tool. A purpose statement sits at the top with Diagram and List buttons. Below, twelve practice icons form a circle around the Model of Pedagogy wheel, inside an orange Science of learning ring, with lines joining connected practices. A panel on the right explains how to explore the connections.">
+        <figcaption>The tool's opening view: the purpose, the diagram and the panel that explains how to use it.</figcaption>
+      </figure>
+      <!-- STOP EDITING -->
+
+      <!-- Quick read / Full story switch. Change the minutes to suit your page. -->
+      <div class="read-toggle js-only" role="group" aria-label="Choose how much detail to show" data-read-toggle>
+        <button type="button" data-mode="quick" aria-pressed="false">Quick read <small>2 min</small></button>
+        <button type="button" data-mode="full" aria-pressed="true">Full story <small>8 min</small></button>
+      </div>
+      <p class="visually-hidden" role="status" data-read-status></p>
+    </header>
+
+    <div class="container cs-layout">
+
+      <!-- ============ JOURNEY MAP ============
+           Each link points to a section below by its id.
+           If you remove a section, remove its line here too. -->
+      <nav class="journey" aria-label="Case study journey" data-journey>
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#audience">Audience</a></li>
+          <li><a href="#role">My role</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#decisions">Decisions</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+        </ol>
+      </nav>
+
+      <div class="cs-content">
+
+        <!-- ============ 1. PROBLEM ============ -->
+        <section class="cs-section" id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> Teachers met Brisbane Catholic Education's twelve High-impact Practices one at a time, and often treated some as more important than others. They could not easily see how the practices connect to each other, to the Model of Pedagogy or to the science of learning.</p>
+
+          <div class="detail">
+            <p>Teaching at Brisbane Catholic Education (BCE) rests on three pieces of work: twelve High-impact Practices, the Model of Pedagogy and the science of learning. Teachers are expected to use them together.</p>
+            <h3>What I was asked for</h3>
+            <p>A Teaching for Learning project set out to bring the three into one tool. It would help teachers and staff across BCE schools apply them together and understand how they interconnect. The project began under the working name "HIP Matrix".</p>
+            <h3>What I found</h3>
+            <p>The problem was not a missing reference document. Practices were being used in isolated or linear ways, like a checklist, and some were seen as the main ones. Any new resource risked repeating that pattern.</p>
+            <p>The evidence was qualitative. It came from four workshops with the project's working party, including a session where participants annotated draft visuals against agreed criteria and voted for the ones to take further.</p>
+          </div>
+          <!-- STOP EDITING -->
+
+          <!-- ===== INTERACTION: "What would you do?" =====
+               Shows in both Quick read and Full story.
+               Delete this whole <section> if a case study doesn't need it. -->
+          <section class="checkpoint" aria-labelledby="checkpoint-title" data-checkpoint>
+            <h3 id="checkpoint-title">What would you do?</h3>
+            <!-- EDIT BELOW -->
+            <p>Teachers treat some of the twelve practices as more important than others. You need to show how all twelve connect, to each other and to two wider frameworks, without suggesting that any practice comes first.</p>
+
+            <form>
+              <fieldset>
+                <legend>Which format would you choose?</legend>
+                <label class="choice">
+                  <input type="radio" name="checkpoint" value="a">
+                  <span>A matrix, with the practices in rows and the frameworks in columns.</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="checkpoint" value="b">
+                  <span>A poster that shows all twelve practices and the links between them.</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="checkpoint" value="c">
+                  <span>An interactive diagram, with the practices in a circle.</span>
+                </label>
+              </fieldset>
+              <button type="submit" class="button">See what I did</button>
+              <p class="checkpoint__error" role="alert"></p>
+            </form>
+
+            <div class="checkpoint__result" tabindex="-1">
+              <!-- One feedback line per option. data-feedback must match the option's value. -->
+              <p data-feedback="a">A matrix is easy to scan, but rows have an order. The practice in the first row reads as the most important one.</p>
+              <p data-feedback="b">A poster shows everything at once. With twelve practices and all their links it gets crowded, and it still has a top and a bottom.</p>
+              <p data-feedback="c">A circle has no first or last place, and selecting any practice makes it the starting point.</p>
+              <h4>What I did</h4>
+              <p>I built the interactive diagram. The twelve practices sit in a circle in alphabetical order, so position carries no meaning. Selecting one shows its connections. A list view holds the same content for people who do not want a diagram.</p>
+            </div>
+            <!-- STOP EDITING -->
+          </section>
+        </section>
+
+        <!-- ============ 2. AUDIENCE ============ -->
+        <section class="cs-section" id="audience" aria-labelledby="audience-title">
+          <h2 id="audience-title">Audience</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> Teachers, school leaders and education advisers across BCE schools. They needed a quick overview first, with the option to go deeper when they had time.</p>
+
+          <div class="detail">
+            <p>The working party agreed nine criteria for the tool, and these described the audience's needs. It had to be accessible, visual and efficient. It had to support coaching conversations and point to action. It had to show no hierarchy, show how practices depend on each other, allow for each school's context, and stay simple with an option to go deeper.</p>
+            <p>For accessibility, the tool works with a keyboard, offers a list view for people who do not want the diagram, and respects the reduced-motion setting.</p>
+          </div>
+          <!-- STOP EDITING -->
+        </section>
+
+        <!-- ============ 3. MY ROLE ============ -->
+        <section class="cs-section" id="role" aria-labelledby="role-title">
+          <h2 id="role-title">My role</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> I was the learning designer and developer. I designed the tool's structure and interactions, and built it with Claude Code as a self-contained HTML page that can be embedded in SharePoint. I owned the development from the beginning.</p>
+
+          <div class="detail">
+            <p>I took part in the workshops as the project's learning designer, and used what I heard to shape each draft. Senior education advisers wrote the connection statements. The project lead, the IT team and heads of departments reviewed the tool. Other subject matter experts, office staff and some teachers tested it.</p>
+            <ul>
+              <li>Designed the diagram, the detail panel and the way people move between them</li>
+              <li>Built the tool in HTML with Claude Code, using BCE's design system</li>
+              <li>Created the practice icons in Illustrator</li>
+              <li>Set up the content so that people who are not developers can update it</li>
+              <li>Built in keyboard access, a list view and direct links to each practice</li>
+            </ul>
+          </div>
+          <!-- STOP EDITING -->
+        </section>
+
+        <!-- ============ 4. PROCESS ============ -->
+        <section class="cs-section" id="process" aria-labelledby="process-title">
+          <h2 id="process-title">Process</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> Over four workshops the idea moved from a matrix to a tool for making decisions. I turned that into an interactive prototype, starting with two practices and growing to all twelve.</p>
+
+          <div class="detail">
+            <h3>Constraints I worked within</h3>
+            <ul>
+              <li>Nobody knew what the tool should look like, and there was no existing model to copy</li>
+              <li>It had to sit inside a SharePoint page and follow BCE's design system</li>
+              <li>The people who own the content needed to update it without a developer</li>
+            </ul>
+
+            <h3>From idea to final deliverable</h3>
+            <!-- One <li> per stage. Add or remove stages freely. The last one gets the gold dot. -->
+            <ol class="process">
+              <li>
+                <h3>Problem and criteria</h3>
+                <p>The working party wrote a problem statement and agreed nine criteria for the tool, including "no hierarchy" and "simple, with an option to go deeper". The criteria became the test for every later draft.</p>
+              </li>
+              <li>
+                <h3>From matrix to decisions</h3>
+                <p>In the second workshop the idea changed. The group moved away from a matrix and towards "a decision-making process from the start". The tool was no longer a reference table. It had to help a teacher choose and combine practices.</p>
+              </li>
+              <li>
+                <h3>Draft visuals and feedback</h3>
+                <p>In the fourth workshop, participants walked around a set of draft visuals. They marked what was strong, what would make each one better and what was unclear, then voted for their top three. The feedback was consistent: show why practices connect and not only that they do, reduce the load on the reader, and keep the practices connected with no sequence and no ranking.</p>
+              </li>
+              <li>
+                <h3>Prototype, test and publish</h3>
+                <p>The first interactive prototype held two practices. The current version holds all twelve. Subject matter experts, office staff and some teachers tested it, and the project lead, the IT team and heads of departments reviewed it. It was then approved and published as version 1.</p>
+              </li>
+            </ol>
+
+            <!-- ===== INTERACTION: annotated screenshot =====
+                 Numbered markers on your final screen, each explained in the list below.
+                 - Move a marker by changing its left and top (% across and % down the image).
+                 - Marker 1 goes with note-1, marker 2 with note-2, and so on.
+                 - To add another: copy a <button> line and a <li> line, and use the next note number in both.
+                 Delete this whole <figure> if a case study doesn't need it. -->
+            <h3>The design, explained</h3>
+            <figure class="media annotated" data-annotated>
+              <div class="annotated__image">
+                <img src="../assets/images/case-study-2/diagram.png" alt="The diagram and its details panel. Twelve practice icons, each with its name, sit in a circle around the Model of Pedagogy wheel. An orange ring labelled Science of learning surrounds them. Green lines join connected practices. Below the diagram are a caption and a key. On the right, a panel headed Explore the connections gives three instructions and a note on using the resource well.">
+                <button type="button" class="annotated__marker" style="left: 44.5%; top: 15%;" aria-describedby="note-1">1</button>
+                <button type="button" class="annotated__marker" style="left: 26%; top: 51%;" aria-describedby="note-2">2</button>
+                <button type="button" class="annotated__marker" style="left: 38.5%; top: 6%;" aria-describedby="note-3">3</button>
+                <button type="button" class="annotated__marker" style="left: 75%; top: 8.5%;" aria-describedby="note-4">4</button>
+                <button type="button" class="annotated__marker" style="left: 46%; top: 83%;" aria-describedby="note-5">5</button>
+              </div>
+              <ol class="annotated__notes">
+                <li id="note-1"><strong>Practices in a circle.</strong> The twelve practices sit in alphabetical order with no first or last place, so position does not suggest importance.</li>
+                <li id="note-2"><strong>Model of Pedagogy in the centre.</strong> Selecting the wheel shows how every practice is used in each phase of the model.</li>
+                <li id="note-3"><strong>Science of learning around the outside.</strong> The ring surrounds every practice. Selecting its label shows the principles each practice draws on.</li>
+                <li id="note-4"><strong>Details panel.</strong> It opens with instructions, then shows one practice at a time, so the reader is never given everything at once.</li>
+                <li id="note-5"><strong>Caption and key.</strong> The caption names the practice in focus and its connections in words, and the key explains each symbol.</li>
+              </ol>
+              <figcaption>Select a number to highlight its note. This is the diagram view before a practice is selected.</figcaption>
+            </figure>
+          </div>
+          <!-- STOP EDITING -->
+
+        </section>
+
+        <!-- ============ 5. DESIGN DECISIONS ============ -->
+        <section class="cs-section" id="decisions" aria-labelledby="decisions-title">
+          <h2 id="decisions-title">Design decisions</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> Three choices mattered most: a circle with no starting point, an overview first with detail on demand, and content that its owners can edit themselves.</p>
+
+          <div class="detail">
+            <h3>Was an interactive tool the right solution?</h3>
+            <p>A poster, a document and a static image were all possible. None of them could carry the main message, that the practices are not a hierarchy, because every page has a fixed layout with a top and a first item. An interactive diagram lets the reader start from any practice.</p>
+
+            <!-- One <article class="decision"> per decision. Two to four is plenty. -->
+            <article class="decision">
+              <h3>A circle with no starting point</h3>
+              <dl>
+                <dt>Options I considered</dt>
+                <dd>A matrix, a table or a poster.</dd>
+                <dt>Why I chose this</dt>
+                <dd>A circle has no first or last place. The practices sit in alphabetical order, and whichever one the reader selects becomes the centre of attention, with its connections highlighted.</dd>
+                <dt>Evidence</dt>
+                <dd>"No hierarchy" was one of the working party's nine criteria, and the workshop feedback repeated it: no sequence, no ranking.</dd>
+              </dl>
+            </article>
+            <article class="decision">
+              <h3>Overview first, detail on demand</h3>
+              <dl>
+                <dt>Options I considered</dt>
+                <dd>Showing every statement and every connection on one page.</dd>
+                <dt>Why I chose this</dt>
+                <dd>Twelve practices, their connections, a model with several phases and a set of principles are too much to take in at once. The diagram gives the overview. A side panel shows one practice at a time, with tabs for its connections, the Model of Pedagogy and the science of learning. This keeps cognitive load low.</dd>
+                <dt>Evidence</dt>
+                <dd>The criteria asked for something "simple, with an option to go deeper", and workshop feedback asked to reduce the load on the reader but keep the thinking.</dd>
+              </dl>
+              <figure class="media">
+                <img src="../assets/images/case-study-2/list-view.png" alt="The list view of the tool. Cards for the Model of Pedagogy and the Science of learning sit above a grid of cards, one for each practice. Each card shows the practice's icon and name and the practices it connects with. The same details panel sits on the right.">
+                <figcaption>The list view holds the same content as the diagram, for people who prefer to read a list.</figcaption>
+              </figure>
+            </article>
+            <article class="decision">
+              <h3>Content its owners can edit</h3>
+              <dl>
+                <dt>Options I considered</dt>
+                <dd>A build that only a developer could change.</dd>
+                <dt>Why I chose this</dt>
+                <dd>The connection statements belong to the education advisers and were still being refined. All the words sit in one labelled block at the top of the file, with plain instructions. A practice can be switched on when its content is ready, and a link can be added by pasting an address.</dd>
+                <dt>Evidence</dt>
+                <dd>The prototype grew from two practices to twelve without changes to the design.</dd>
+              </dl>
+            </article>
+          </div>
+
+          <!-- ===== SAMPLE VERSION OF THE TOOL =====
+               A link to work/samples/connections-map.html, a click-through copy of the tool
+               with placeholder text. Shows in Quick read and Full story.
+               Delete this whole <section> to remove the link. -->
+          <section class="activity" aria-labelledby="sample-title">
+            <h3 id="sample-title">Try a sample version</h3>
+            <p>This is a click-through copy of the tool's layout and interactions. All the text and connections in it are placeholders, and Brisbane Catholic Education's wording, branding and graphics have been removed.</p>
+            <p><a class="button" href="samples/connections-map.html" target="_blank" rel="noopener">Open the sample connections map <small>(opens in a new tab)</small></a></p>
+            <p>The sample works with a mouse, touch or keyboard. Choose List at the top of the sample for a version without the diagram.</p>
+          </section>
+          <!-- STOP EDITING -->
+        </section>
+
+        <!-- ============ 6. OUTCOME ============ -->
+        <section class="cs-section" id="outcome" aria-labelledby="outcome-title">
+          <h2 id="outcome-title">Outcome</h2>
+          <!-- EDIT BELOW -->
+          <p class="in-short"><strong>In short:</strong> The tool was approved and published as version 1. It is newly released, so I do not have usage figures or results to report yet.</p>
+
+          <div class="detail">
+            <h3>How I evaluated it</h3>
+            <p>Before release, the evaluation was testing and review. Subject matter experts, office staff and some teachers tried the tool, and the project lead, the IT team and heads of departments reviewed it. It was approved after that review.</p>
+            <h3>What I know and what I don't</h3>
+            <p>I know what testers and reviewers said during development. I do not yet know how widely teachers use the tool, or whether it changes how they choose and combine practices. Now that it is published, useful measures would be how many staff open it, which practices they explore, and whether teachers and coaches say it helps their planning conversations. I would also want to know whether teachers still describe some practices as the main ones, and whether they name connections between practices when they plan.</p>
+            <h3>What I'd do next</h3>
+            <p>Version 1 answers “how do these connect?”. The next step is to make it answer “where do I start?”. Workshop feedback asked for an entry point that begins with the learner's need, and I would test that with teachers in schools, watching where they get stuck. A Resources tab is already built and will open once its links are ready.</p>
+          </div>
+          <!-- STOP EDITING -->
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Previous / next links: built automatically from content/projects.js -->
+    <nav class="pager container" aria-label="More case studies" data-pager></nav>
+
+  </main>
+
+  <!-- FOOTER (the same on every page) -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span data-year>2026</span> Tetiana Khinevych</p>
+      <ul>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../accessibility.html">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../content/projects.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/interactions.js"></script>
+</body>
+</html>

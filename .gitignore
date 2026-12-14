@@ -1,0 +1,5 @@
+# Files that stay on this Mac and are not uploaded to GitHub.
+.DS_Store
+.claude/
+_versions/
+_content-template.docx
