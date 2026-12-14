@@ -83,13 +83,15 @@ Plain language, sentence case, Australian spelling (`lang="en-AU"`), active voic
 
 There is no test suite. After a change, open the affected pages in a browser and check: the interaction works with keyboard only, no horizontal scrolling at phone width, both light and dark mode look right, and the browser console has no errors. This Mac has no Python or Node; `ruby -run -e httpd . -p 8123` serves the folder locally if a server is needed.
 
+## Published
+
+The site is live on GitHub Pages at `https://tetianakhi.github.io/Portfolio/` (capital P). The owner sends changes with GitHub Desktop: Commit to main, then Push origin.
+
 ## Not done yet
 
-- Real content, images, résumé PDF, email and LinkedIn addresses.
 - The "How it was tested" list in `accessibility.html` (the owner fills this in with checks she has done).
 - Dark mode contrast has been checked by eye, not measured pair by pair.
 - Testing on a real phone.
-- Publishing to GitHub Pages.
 
 ## Content template
 
